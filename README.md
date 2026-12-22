@@ -43,6 +43,8 @@ An active reception is saved in this browser and can be resumed after a reload. 
 
 For offline use, download the readable HTML from the [latest release](https://github.com/ttomohisa/htmlapps-queue-board/releases/latest) and open it directly (`file://`). A smaller self-extracting HTML is also available. The hosted demo needs an initial page load; opening the display may load the same HTML again. Neither request carries the queue.
 
+In WebKit-based browsers, the operator screen may issue tickets from a downloaded file while the separate waiting-room display receives no calls. Before opening reception, test one call using the HTTPS version, the same file served from localhost on this device, or a supported Chromium browser such as Chrome or Edge. Local data is not transferred when you change browser or address.
+
 The app has no runtime library downloads, external fonts, analytics or external API. Numbers, settings and history stay in this browser. The display uses `postMessage` and `BroadcastChannel` locally; it cannot sync to a phone or TV running its own browser. The app’s Content Security Policy includes `connect-src 'none'`. Chrome and Edge are the primary targets; Firefox and Safari are supported where practical. There is no SMS, online check-in, reservation or cloud backup.
 
 ## Development
