@@ -50,6 +50,7 @@ async function main() {
             const title = range(document.querySelector('#displayBoardTitle'));
             const sync = rect(document.querySelector('#displayBoardSync'));
             if (title.right > sync.left && title.top < sync.bottom && title.bottom > sync.top) failures.push('title overlaps sync status');
+            if (innerWidth <= 520 && sync.top < title.bottom - 1) failures.push('phone header must stack regardless of installed fonts');
             if (document.documentElement.scrollWidth > innerWidth) failures.push('page overflows');
             return failures;
           });

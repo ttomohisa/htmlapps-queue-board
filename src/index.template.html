@@ -969,6 +969,7 @@
     }
     .issuance-notice { margin: 8px 0; color: var(--text); font-size: .9rem; line-height: 1.5; }
     .display-board-title {
+      min-width: 0;
       margin: 0;
       max-width: 80vw;
       font-size: clamp(26px, 4vw, 52px);
@@ -1259,6 +1260,13 @@
       text-align: right;
     }
     .display-feature-note:empty { display: none; }
+    /* A narrow monitor can use a wide fallback font. Give the title and status
+       separate rows rather than squeezing both beside the display controls. */
+    @media (max-width: 520px) {
+      .display-board-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .display-board-top .display-board-title { max-width: none; }
+      .display-board-top .display-board-tools { max-width: 100%; justify-content: flex-start; }
+    }
     @media (max-width: 760px) {
       .sound-setup { grid-template-columns: 1fr; }
       .sound-setup-actions { justify-content: stretch; }
