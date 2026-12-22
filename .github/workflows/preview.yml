@@ -48,6 +48,12 @@ jobs:
         New-Item -ItemType Directory -Force -Path test-results/mobile-footer | Out-Null
         node scripts/mobile-footer.browser.cjs 2>&1 | Tee-Object -FilePath test-results/mobile-footer/results.log
         if ($LASTEXITCODE -ne 0) { throw "Footer browser regression failed." }
+        node scripts/reception-flow.browser.cjs
+        if ($LASTEXITCODE -ne 0) { throw "Integrated reception workflow failed." }
+        node scripts/display-numbers.browser.cjs
+        if ($LASTEXITCODE -ne 0) { throw "Waiting-room number layout regression failed." }
+        node scripts/number-voice.browser.cjs
+        if ($LASTEXITCODE -ne 0) { throw "Local voice selection regression failed." }
     - name: Upload footer browser evidence
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

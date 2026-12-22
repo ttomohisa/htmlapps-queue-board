@@ -8,15 +8,12 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: true
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: windows-latest
     timeout-minutes: 20
     outputs:
@@ -94,6 +91,12 @@ jobs:
           retention-days: 14
 
   deploy:
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
     if: needs.build.outputs.pages-ready == 'true'
     needs: build
     runs-on: ubuntu-latest
@@ -105,3 +108,36 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  release:
+    name: Publish versioned release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BEFORE_SHA: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release logic (offline)
+        run: python3 tests/version-release.test.py
+      - name: Check whether the version changed on this push
+        id: version
+        run: python3 scripts/release.py plan
+      - name: Download the verified build from this run
+        if: steps.version.outputs.tag != ''
+        uses: actions/download-artifact@v5
+        with:
+          name: standalone-html-${{ github.sha }}
+          path: release-build
+      - name: Publish tag and four distribution files
+        if: steps.version.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/release.py publish

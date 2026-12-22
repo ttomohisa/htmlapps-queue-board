@@ -1,174 +1,83 @@
 # Queue Board
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-queue-board/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-queue-board/actions/workflows/deploy-pages.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](queue-board.html)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [日本語](README.ja.md)
 
-[日本語版 README](README.ja.md)
+Give each visitor a number, then call the next person to an available counter. One browser handles up to four counters sharing a queue. No account, server or customer details needed.
 
-A local-first, single-HTML queue-number app for temporary reception desks, small events, pickup counters, and other situations where you need to issue numbers and call people in order.
+**[Open Queue Board](https://ttomohisa.github.io/htmlapps-queue-board/)** · [Download an offline copy from Releases](https://github.com/ttomohisa/htmlapps-queue-board/releases/latest)
 
-## 🚀 Live demo
+[![The operator’s screen: issuing numbers and calling visitors to a counter](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-queue-board/)
 
-### [Open Queue Board on GitHub Pages](https://ttomohisa.github.io/htmlapps-queue-board/)
+## Run a reception
 
-GitHub Pages delivers the initial HTML. After it loads, Ticket numbers, queue state, Counter settings, History, and Display state are processed in the browser. Queue Board does not send Session data to an external API or analytics service.
+1. Choose the starting number and how many counters are open. For a single counter starting at 001, leave the defaults and start reception. Counter names, the chime and waiting-room display settings are optional.
+2. When a visitor arrives, choose **Issue 001** (or the number shown). Hand out the number under **Last ticket issued**. The number on the button is for the *next* visitor. If they already have a paper ticket, enter that number manually instead. Printing a sheet of tickets **does not** add anyone to the queue.
+3. At a free counter, choose **Call 001** (or the number shown). All counters draw from the front of the same queue. Call again if they did not hear, mark them absent if they have left, or mark them complete when served. A returning visitor can be moved from the absent list to the end of the line.
+4. For an audience screen, open the waiting-room display and move that window to an external monitor. It shows the number and counter, without the operator controls. Use **one operator tab**. Two operator tabs can overwrite each other’s changes. For visitors, use the display button in that tab rather than opening another operator. The display window must use the **same browser profile on the same device**.
+5. Open **Manage reception** and end reception when the queue is finished. This saves a summary. Reset is different: it discards the active reception. Cancel either confirmation to keep working.
 
-[![Queue Board screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-queue-board/)
+The chime is optional. Fullscreen and keeping the display awake depend on browser support. Numbers range from 0 to 999999; the automatic sequence stops at the limit rather than wrapping around. While issuance is open, unused numbers can still be added manually.
 
-## Features
+[See the waiting-room screen with a number and its counter](assets/display-en.png).
 
-- **Issue queue numbers quickly** — Create sequential Tickets or add an existing number manually.
-- **Run one to four Counters** — Each Counter can call, recall, complete, or mark its current Ticket absent without taking the same waiting Ticket twice.
-- **Show a waiting-room Display** — Open a large Display in another window of the same browser and move it to an external monitor.
-- **Handle real reception flow** — Keep waiting and absent lists, return absent Tickets to the queue, delete queued Tickets, and undo supported deletions.
-- **Keep the Session recoverable** — The active Session is automatically saved on the device and can be resumed after a reload.
-- **Review and export the day** — Save all History or the current status filter as UTF-8 BOM CSV, with a visible ticket count and editable filename. Session Summary always exports all tickets.
-- **Prepare number tickets** — Generate printable number tickets with A4 / Letter layouts, a live preview, and browser printing.
-- **Use it on desktop or mobile** — Smartphone operation uses fixed Operate / Queue / History navigation with safe-area support.
-- **Use it in Japanese or English** — The application UI, Help, and release documentation are bilingual.
-- **Keep runtime data local** — No external API, analytics, telemetry, or runtime package dependency is used.
+### Enter paper tickets you have already handed out
 
-## Quick start
+Handed out 101 through 120 at the door? Open **Add a range of paper tickets**, enter 101 and 120, then **Review range**. Check that it shows **20** tickets before choosing **Add to queue**. Cancel to leave the queue unchanged. They are added to the back of the line in number order; the last ticket issued at the desk does not change.
 
-### Use the web demo
+The range includes both ends. Use 1–6 digits per number, from 0 to 999999, and at most 1000 tickets per batch. If any number is already in this reception, **nothing is added** (001 and 1 are the same number). Enter only ranges you actually handed out; automatic issuance skips numbers already used. Use **Undo** immediately if you added the wrong batch. It restores the previous queue and next number only if the batch is still untouched and no later issuance has intervened; it never partly rolls it back.
 
-Open the [GitHub Pages demo](https://ttomohisa.github.io/htmlapps-queue-board/). No account or installation is required.
+### Stop issuing without ending the day
 
-### Use the standalone HTML
+When the last ticket has been handed out, choose **Manage reception → Close ticket issuance**. This blocks new numbers, including manual and paper-ticket entries, but does not clear the line. Keep calling, returning absent visitors and completing tickets as usual. The waiting-room display asks people who already have tickets to stay. **Reopen ticket issuance** continues from the same next number. **End reception** is for when you have finished serving people.
 
-Download [queue-board.html](queue-board.html) from this repository and open it in a supported browser. The readable standalone file can be used directly with `file://`.
+### Announce the ticket number and counter
 
-### Build the standalone files
+If visitors cannot see the board, enable **Announce number and counter** in the optional settings before opening or under **Manage reception** once you have started. On a call or recall, it reads the ticket and the counter using a voice the browser identifies as installed locally for the current language (English or Japanese). The chime and voice are separate switches: enable both for both sounds, or turn the chime off for voice alone. Try a sample during setup. Only the operator device speaks; the waiting-room window does not speak a second time.
 
-1. Download or clone this repository.
-2. Run `build-standalone.bat` on Windows.
-3. Use `dist/index.html` for the readable single-file build.
-4. Use `dist/index.self-extract.html` when you want the smaller gzip self-extracting variant.
+This option is off by default. Enable it again after reloading or resuming a reception. The app does not request microphone access, download voices or fall back to a remote voice. If there is no suitable voice or speech cannot play, use the display and the normal call chime (if enabled).
 
-Queue Board has no runtime third-party package dependency, so normal application use does not require npm, a CDN, or an external API.
+### At a small counter
 
-## How to use
+On a phone, **Operate** is for issuing and calling; use the bottom **Queue** and **History** tabs for the lists. On desktop those lists have more room alongside the controls.
 
-Use EN / JA in the header to switch languages. Queue and call state, History filters, CSV scope, and the filename stay unchanged.
+![An English-language reception on a phone](assets/screenshot-mobile-en.png)
 
-1. Choose the starting number and one to four Counters. Counter names and Display settings are optional.
-2. Start reception and issue sequential Tickets, or add a number manually.
-3. At an available Counter, choose **Call next**. The first waiting Ticket is assigned to that Counter.
-4. Use **Call again**, **Complete**, or **Absent** as needed. Absent Tickets can be returned to the end of the waiting queue.
-5. Choose **Open display** to open the waiting-room Display in another window of the same browser.
-6. Use **History** to review Ticket timelines and filters. When reception ends, Queue Board saves the completed Session locally and shows a Session Summary.
-7. In History, choose **All tickets** (the default) or **Current filter** under **CSV scope**, check the ticket count, edit the filename if needed, and save CSV. An empty filtered result cannot be exported. Session Summary always saves all tickets.
+The **?** in the header opens the instructions and notes. Close with ×, Esc or a click outside the dialog. Version, MIT license and the HTML build time (UTC) are at the end of Help. Switch languages with **JA / EN** without losing the active queue or the current CSV settings.
 
-History and Session Summary share the filename for the same reception, including after it ends and when switching language or views. The `.csv` extension is fixed; unsupported filename characters are removed only when saving. Names and export scope are kept in memory and reset after a page reload or when a new reception starts. They are not added to saved Session data.
+### Print paper tickets
 
-Automatic numbers run from 0 to 999999 and stop at the upper limit; they never wrap to 000. You can still add unused numbers manually. Start a new reception to restart the automatic sequence.
+Open the printer icon in the header. Choose the range, digits (1–6), ticket title, A4 or Letter paper and tickets per page (1–20). Check the preview before printing. You can prepare up to **1000 tickets per print job**, even before reception opens. Printing or cancelling the browser’s print dialog leaves the queue alone.
 
-While ending, resetting, or discarding a saved reception, ticket-changing controls pause until storage finishes. If storage fails, the reception stays available and you can retry. Canceling the confirmation leaves it unchanged.
+### Save a record
 
-### Smartphone operation
+From History, export all tickets or just the current filter. Check the count and proposed filename; an empty selection cannot be exported. The end-of-reception summary always exports **all** tickets. The file is UTF-8 CSV with a BOM. The filename is shared between History and Summary for this reception; it and the export scope reset on reload or when a new reception starts. CSV is a report, not a restorable backup.
 
-During an active Session, smartphones use bottom navigation for **Operate / Queue / History**. Primary operation stays separate from the waiting / absent lists so the desktop layout is not simply squeezed into a narrow screen.
+An active reception is saved in this browser and can be resumed after a reload. If the primary browser storage cannot be written, the app tries a local fallback. A newer saved copy is not discarded just because an older primary copy is available. Clearing site data, private browsing, storage restrictions or device failure can lose that copy. During end, reset or discard, ticket operations pause until the save finishes. If saving fails, keep the page open and retry. A typical reception is around 1000 tickets; a very large history uses more memory.
 
-![Queue Board mobile screenshot](assets/screenshot-mobile.png)
+## Local processing and offline use
 
-### Number-ticket printing
+For offline use, download the readable HTML from the [latest release](https://github.com/ttomohisa/htmlapps-queue-board/releases/latest) and open it directly (`file://`). A smaller self-extracting HTML is also available. The hosted demo needs an initial page load; opening the display may load the same HTML again. Neither request carries the queue.
 
-The printer button in the header opens the ticket-printing screen. You can set:
+In WebKit-based browsers, the operator screen may issue tickets from a downloaded file while the separate waiting-room display receives no calls. Before opening reception, test one call using the HTTPS version, the same file served from localhost on this device, or a supported Chromium browser such as Chrome or Edge. Local data is not transferred when you change browser or address.
 
-- Starting / ending number
-- 1–6 display digits
-- Ticket title
-- A4 or Letter paper
-- 1–20 tickets per page
+The **Fully local processing** badge appears only on desktop setup. Opening reception does not change where the queue is processed. The app has no runtime library downloads, external fonts, analytics or external API. Numbers, settings and history stay in this browser. The display uses `postMessage` and `BroadcastChannel` locally; it cannot sync to a phone or TV running its own browser. The app’s Content Security Policy includes `connect-src 'none'`. Chrome and Edge are the primary targets; Firefox and Safari are supported where practical. There is no SMS, online check-in, reservation or cloud backup.
 
-A single print job can generate up to **1000 tickets**. Actual printed margins and scale can vary with the browser, operating system, printer driver, and print-dialog settings.
+## Development
 
-## Privacy and runtime network protection
+Edit `src/index.template.html`; change release metadata in `app.config.json`. On Windows run `build-standalone.bat` (or run `build-standalone.ps1` with PowerShell). The outputs are `dist/index.html`, `dist/index.self-extract.html` and `queue-board.html` (the readable copy). Do not edit the generated HTML by hand.
 
-Queue Board keeps Ticket numbers, Session state, History, settings, and printable ticket data in the browser.
-
-The waiting-room Display is another window of the same application. Live state is synchronized with browser-native `postMessage` and `BroadcastChannel`; it is not sent to a Queue Board server or another device. On the hosted version, opening the Display may request the same HTML document again, but Session state is not included in that request and the `#display=...` fragment remains browser-side.
-
-The generated HTML includes a Content Security Policy with `connect-src 'none'`. The app contains no runtime `fetch`, XHR, WebSocket, EventSource, `sendBeacon`, WebTransport, WebRTC, external API, analytics, or telemetry path.
-
-The hosted demo still needs an initial request to download the HTML. For use with the network completely disconnected, open `dist/index.html` or `queue-board.html` locally.
-
-## Supported browsers and devices
-
-Primary targets:
-
-- Current Chrome
-- Current Edge
-
-Supported where practical:
-
-- Firefox
-- Safari
-
-Desktop and smartphone layouts are provided. Fullscreen and Screen Wake Lock depend on browser support; when unavailable, the queue itself continues to work.
-
-## Limitations
-
-- Display synchronization is limited to another window/tab in the **same browser profile**. Remote-device synchronization is not part of v1.0.0.
-- SMS, email notification, online reservation, cloud synchronization, customer names / phone numbers, payments, and staff-account permissions are not included.
-- Active Session recovery depends on browser storage. Clearing site data, private-browsing restrictions, storage policy, or device failure can remove locally saved state.
-- Queue Board is designed for temporary on-site operation rather than multi-store or server-coordinated queue management.
-- A normal Session is designed around approximately **1000 Tickets**. Very large History lists can increase browser memory use.
-- One number-ticket print job is limited to **1000 tickets**.
-- Printer output can vary by browser, OS, and printer settings.
-
-## Single HTML and offline use
-
-The build generates:
-
-```text
-dist/index.html
-dist/index.self-extract.html
-queue-board.html
-```
-
-The readable standalone HTML and self-extracting variant contain the application UI, JavaScript, SVG icon, translations, print CSS, and generated chime behavior needed at runtime.
-
-See [VERIFY_OFFLINE.md](VERIFY_OFFLINE.md) for the offline verification procedure.
-
-## Development and build
-
-```text
-.
-├─ src/index.template.html       # Application source template
-├─ app.config.json               # App metadata and release version
-├─ assets/favicon.svg            # Canonical app icon / favicon
-├─ dependencies.json             # Runtime package list (empty for Queue Board)
-├─ build-standalone.bat          # Windows build entry point
-├─ build-standalone.ps1          # Standalone builder
-├─ scripts/check-repository.ps1  # Repository / release validation
-└─ dist/                         # Generated standalone artifacts
-```
-
-Repository checks require Node.js 24 (development only; no npm install is needed) for deterministic session-state and CSV-export regression tests. They run against the editable source and both readable output copies, including deferred/rejected storage, repeated confirmation, recovery, number exhaustion, full/filtered exports, filenames, and download errors.
-
-Run the repository checks with:
+Run repository checks with Node.js 24 and PowerShell; there is no app-side npm dependency:
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\check-powershell-syntax.ps1
 pwsh -NoLogo -NoProfile -File .\scripts\check-repository.ps1
 ```
 
-Generated `dist/index.html`, `dist/index.self-extract.html`, and `queue-board.html` are build outputs and should not be edited by hand.
+### What happens on merge
 
-## Dependencies
+A version change in `app.config.json` on a push to `main` triggers publication after the build succeeds. The workflow tags that commit (for example, `v1.1.0`) and publishes a readable HTML, a self-extracting HTML, a ZIP and `SHA256SUMS.txt`. An existing tag pointing to a different commit is not overwritten. A PR or a manual test run does not publish a release. GitHub Pages deployment is a separate job; the app on browser-kitty.com is distributed separately.
 
-Queue Board v1.0.0 bundles **no third-party runtime library**. It uses browser APIs directly, including IndexedDB / localStorage, Web Audio, Fullscreen, Screen Wake Lock, `postMessage`, and `BroadcastChannel`.
+[Offline test checklist](VERIFY_OFFLINE.md) · [Product specification](APP_SPEC.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for repository notice policy.
-
-## Contributing
-
-Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance.
-
-## License
-
-Copyright © 2026 ttomohisa
-
-Licensed under the [MIT License](LICENSE).
+Copyright © 2026 ttomohisa. [MIT License](LICENSE).

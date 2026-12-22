@@ -315,6 +315,10 @@ try {
 } finally {
   $env:QUEUE_BOARD_SOURCE = $previousQueueSource
 }
+# Run all tracked Node regression suites, including UI, release and persistence checks.
+$allRegressionSuites = @(Get-ChildItem (Join-Path $Root "tests") -Filter "*.test.cjs" | ForEach-Object { $_.FullName })
+& node --test @allRegressionSuites
+if ($LASTEXITCODE -ne 0) { throw "Node regression suites failed." }
 Write-Host "[OK] Repository check passed." -ForegroundColor Green
 
 # WebRTC readiness DataChannel regression

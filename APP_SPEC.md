@@ -3,10 +3,8 @@
 
 - Product: Browser Kitty
 - App name: Queue Board / 呼び出し番号
-- Target release: v1.0.3
-- Status: Release
-- Document version: 1.0
-- Scope: v0.1.0–v1.0.0
+- Target release: v1.1.0
+- Scope: v1.0 product specification and v1.1.0 reception workflow
 
 ---
 
@@ -662,7 +660,7 @@ v1.0ではチャイム音を実装します。
 
 ブラウザのAutoplay制限を考慮し、ユーザー操作後に利用可能となる設計にします。
 
-v1.0では番号の音声読み上げを必須としません。
+v1.0ではチャイムのみでした。v1.1以降の端末内の読み上げについては末尾の受付仕様を参照してください。
 
 ---
 
@@ -995,7 +993,7 @@ v1.0では単一HTML版を正式成果物とします。
 
 日本語・英語に対応します。
 
-ヘッダーの言語ボタンは切替先を示し、日本語UIでは `EN`、英語UIでは `JA` を表示します。`aria-label` と `title` は日本語UIで `英語に切り替え`、英語UIで `Switch to Japanese` とします。JA→EN→JAでもSession・待ち列・呼び出し状態・履歴フィルタ・CSV保存範囲とファイル名を保持します。プライバシー表示 `完全ローカル処理` / `Fully local processing` と隣接するHelpは維持します。
+ヘッダーの言語ボタンは切替先を示し、日本語UIでは `EN`、英語UIでは `JA` を表示します。`aria-label` と `title` は日本語UIで `英語に切り替え`、英語UIで `Switch to Japanese` とします。JA→EN→JAでもSession・待ち列・呼び出し状態・履歴フィルタ・CSV保存範囲とファイル名を保持します。PCのプライバシー表示 `完全ローカル処理` / `Fully local processing` は、受付開始前の初期設定画面に限って従来のメイン領域上部に表示します。復旧確認、受付中、履歴、終了後の集計、番号札印刷、待合画面には表示しません。スマートフォンでは初期設定時も非表示です。ヘルプはヘッダーの「？」から開きます。
 
 アプリ名:
 
@@ -1221,7 +1219,6 @@ v1.0では実装しませんが、将来候補として以下を残します。
 
 その他の将来候補:
 
-- 音声読み上げ
 - 優先呼び出し
 - 複数待ち列
 - カスタムチャイム
@@ -1617,6 +1614,16 @@ Native modal dialogs lock background page scrolling while open. Existing Help an
 
 Confirmation dialogs use a fixed header and a shrinkable scrolling body so both actions remain reachable on short screens. This changes layout only; confirmation state and dismissal behavior are unchanged.
 
-## Informational footer on smartphones
+## v1.1.0 の操作画面と配布
 
-Hide only the main informational footer using the existing smartphone layout query `(max-width: 600px)`. Preserve functional navigation, desktop footer, existing local-processing wording and Help content. No build information is added.
+- 最初の画面では開始番号・窓口数と受付開始の操作を優先します。窓口名、呼び出し音、待合画面は必要な場合に設定します。
+- 発券後は直近に発行した番号を大きく表示し、次の番号は発券ボタンに表示します。空き窓口のボタンには次に呼ぶ番号を表示します。受付の終了とリセットは「受付の管理」にまとめます。
+- 新規発券の締切は受付全体の終了と区別します。締切は自動発券・手入力・紙札のまとめ登録のみを止め、呼び出し・完了・不在復帰・対応する取り消しを妨げません。待合画面に案内し、再開時は同じ続きの番号を使います。旧データに締切状態がない場合と新しい受付は発券可として扱います。
+- 配布済みの連番の紙札を、開始番号・終了番号を含む範囲でまとめて登録できます。1回最大1000枚、各1〜6桁・0〜999999。重複（先頭ゼロの有無を問わない）・降順・無効値は全件拒否し、一部だけは追加しません。確認後に昇順で列の末尾へ追加し、発券欄の最後に発行した番号は変更しません。直後のUndoは未呼出かつ後続発券のない状態など、まとめて戻せる場合にのみ実行し、次の連番と台帳を復元します。条件を満たさなければ部分的には戻しません。
+- 読み上げは初期値オフ・非永続。操作画面での呼び出し・再呼び出し・設定時の試聴に限り、表示言語が一致し `localService === true` の音声だけを明示して再生します。チャイムの設定とは独立し、両方オンなら両方を再生します。待合画面では発声せず、利用できない場合はリモート音声を使いません。
+- 発券と呼び出しは別の操作です。新しい番号を発行しても、窓口へ自動では割り当てません。紙の番号札の作成・印刷でも待ち列は変わりません。
+- 日英のタイトルには同じフォント指定とサイズを使い、ヘッダーにはバージョンを表示しません。ヘルプは ×、Esc、ダイアログ外のクリックで閉じられ、末尾でバージョン・MITライセンス・ビルド時刻（UTC）を確認できます。小さい画面では説明用フッターを隠し、受付中の操作・待ち列・履歴ナビは残します。
+- 待合画面には窓口と呼び出し番号を表示し、操作用ボタンは出しません。繰り返しの呼び出し、不在、再度列に並ぶ場合の挙動は変わりません。
+- file:// で受付単体が使えても、WebKit系などでは別ウィンドウへの番号通知が届かない場合があります。二画面運用は受付開始前にHTTPS版・同一端末のlocalhost、または対応するChromium系ブラウザーで確認します。別ブラウザー・URLへ受付データを移す機能ではありません。
+- 通常の保存先（IndexedDB）への書き込み失敗時、予備のlocalStorageに新しい受付が保存されていれば、古いIndexedDBの記録より優先します。保存形式は従来どおりで、同時に複数のタブから受付を編集する機能ではありません。
+- 対象バージョンが変わった `main` のpushで検証ビルドに成功した場合にのみ、そのコミットへ自動タグを付けてGitHub Releaseを公開します。配布物は通常版HTML、自己展開版HTML、ZIP、`SHA256SUMS.txt` です。

@@ -1,34 +1,23 @@
-# Offline Verification
+# Verify Queue Board offline
 
-1. Run `build-standalone.bat`.
-2. Open `dist/index.html` and `dist/index.self-extract.html` directly.
-3. Open browser developer tools and clear the Network panel.
-4. Enable offline mode or disconnect the device.
-5. Reload the local HTML.
-6. Exercise every core input, editing, preview, worker, and export flow.
-7. Confirm there is no failed external resource request and no console error.
-8. Change the suggested output filename, export, and confirm both the filename and file contents are correct.
-9. If the app can replace its primary input while processing, change the input mid-process and confirm no stale result from the old input appears.
-10. Confirm output files still open correctly.
+These are checks to run, not a claim that every browser, printer or device has passed.
 
-For GitHub Pages, one initial request downloads the HTML. Clear the Network panel after the page has loaded, then test the complete app flow.
+1. Build with `build-standalone.bat` or PowerShell. Copy the readable `dist/index.html` to a clean folder; it must work without companion assets. Open that file directly, turn off network access in the browser, then reload.
+2. Complete setup with defaults. Issue 001 and 002. Call 001 at the first counter, recall it, mark it absent, and return it to the waiting queue. The next call must be 002; 001 comes after it. Repeat with two counters and confirm neither can claim an already-called ticket.
+3. Add an unused number manually; try the same number twice. The second attempt must explain the problem without adding a duplicate. Cancel end/reset and confirm the waiting, current and absent numbers are unchanged.
+4. Reload while reception is active. Resume and verify the same numbers, counter assignments and settings. Switching JA / EN must not change the queue. Clear test data only in the fresh test profile.
+5. Open the waiting-room display from the operator screen. Call and recall a number and check the other window. Close and reopen it. Calls should still reach the display without internet or a second device. A browser that blocks pop-ups may require allowing the new window. Also test a direct file in WebKit: issuing tickets on the operator screen can work even if no calls reach the other window. If that happens, record the browser and protocol; start a separate test reception over HTTPS or on localhost on the same device, or repeat in a supported Chromium browser. Do not expect the earlier queue to appear under a different URL or browser.
+6. On desktop, check that the local-processing badge appears on initial setup, disappears on opening reception, and stays hidden in recovery, History, Summary, print and the public display. Start a new reception from Summary and check that setup shows the badge again. On a phone-size viewport (including 320 px), verify that the badge is hidden even on setup. Issue and call from Operate, open Queue and History, then return. Check headings in both languages, the last row above the fixed navigation and keyboard access. Confirm Help closes with ×, Esc and an outside click and that its build date shows UTC.
+7. Export all tickets and a nonempty History filter. Inspect the suggested name, exported row count and non-ASCII text; an empty filter must not download a file. End reception, then check that Summary exports all tickets.
+8. Prepare paper tickets, open print preview and cancel. The active queue must not change. Check A4 and Letter page breaks separately; browser/PDF preview does not verify physical printer margins.
+9. Inspect the network log and the console. There should be no external API, font, analytics or asset requests. Repeat from `dist/index.self-extract.html`: the loader should clear, the app icon should match, and the app should work offline without decompression or CSP errors.
 
+### Issuance cutoff, preprinted tickets and announcements
 
-## Self-extracting variant
+- **Close, continue, reopen.** Issue 001–003 and call 001. Close new issuance. The waiting-room window must keep displaying the number and also explain that visitors with tickets should stay. Try automatic issuance, single manual entry and a paper range: none may add a ticket. Recall or mark 001 absent, call 002, return 001 and complete the active ticket. Reload and resume with the cutoff still in effect; reopen and issue the same next number as before. An older saved reception without a cutoff field must resume with issuance open.
+- **Enter only actual paper tickets.** In a fresh reception with next number 101, preview the inclusive range 101–120 (20 tickets). Cancel: all counts and the next number must be unchanged. Confirm once: all 20 appear in order, with 121 available next and no change to the last individually issued number. Immediately Undo and confirm numbering is restored. Repeat, then call a ticket before trying Undo; that call must never be silently rolled back. Try an overlap (including 0101 vs. 101), reversed endpoints, a blank, 1001 tickets and 1000000. None may partly update the queue. A singleton range and 999999 are valid when unused.
+- **Test announcements without an internet connection.** With a matching local voice installed, turn on announcements and try a sample, call and recall; listen for the right number and counter from the operator device, not the public window. Try two calls in quick succession. Switch JA / EN and check the matching language again. With no matching local voice, or with remote voices only, no text may be submitted to speech synthesis; the queue must still work. Try disabling announcements during use and reloading the page: the setting must not silently re-enable itself. Do not count voice selection or stubbed API tests as listening to physical audio output.
 
-Open `dist/index.html` first and confirm that the browser favicon and upper-left application brand icon use the same artwork from `assets/favicon.svg`. Then open `dist/index.self-extract.html` directly, confirm that the loading screen text is readable, the same favicon as `dist/index.html` is visible, and the loading screen disappears. Repeat the same offline checks and verify that the browser console contains no decompression or CSP errors. `scripts/verify-self-extract.ps1` also enforces an ASCII-only loader and byte-for-byte restoration of the readable HTML.
-## Optional WebRTC QR pairing component
+The GitHub Pages version needs an initial download and may request the same HTML for the display window. Use a local HTML file to verify cold starts without any network. Browser support for fullscreen, audio output and screen wake lock varies: if an option is unavailable, the queue must still work. There is no device pairing or WebRTC flow in Queue Board.
 
-The starter does not enable WebRTC by default. If the application copies `components/webrtc-qr-pairing.html`, verify the connection behavior separately in addition to the normal no-CDN/API checks:
-
-1. Confirm `RTCPeerConnection` is created with `iceServers: []`.
-2. Confirm no signaling server, STUN, TURN, WebSocket, fetch/XHR API, or runtime CDN was added.
-3. Complete a host → joining device → host QR exchange on the same reachable LAN.
-4. Confirm Offer/Answer QR data is not shown until ICE gathering reaches `complete`.
-5. Deny camera permission and confirm the manual copy/paste signaling fallback remains usable.
-6. Test connect → disconnect → reconnect repeatedly so stale PeerConnection/DataChannel events do not corrupt the next attempt.
-7. Test a pre-connect joining-side ICE failure and confirm the Answer QR is regenerated with a fresh PeerConnection/session.
-8. Force a network failure (for example, a guest network or client-isolation environment) and confirm diagnostics explain candidate/route state without exposing IP addresses.
-
-`connect-src 'none'` remains expected. The direct WebRTC DataChannel is intentional peer-to-peer application traffic, not a hidden runtime dependency.
-
+See [README](README.md) / [日本語README](README.ja.md) for the operator's guide, and [APP_SPEC.md](APP_SPEC.md) for the expected queue behavior.

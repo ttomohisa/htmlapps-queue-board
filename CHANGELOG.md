@@ -1,17 +1,23 @@
 # Changelog
 
+## 1.1.0
+
+- Close new ticket issuance without ending the reception. Existing visitors can still be called and served; the waiting-room display explains the cutoff. Reopening continues the same sequence.
+- Register an inclusive range of up to 1000 preprinted tickets in one confirmation. Reject the entire batch if a number is invalid or already used, and keep the last individually issued ticket distinct from the batch.
+- Optionally announce the number and counter from the operator device on call and recall. Use only a local voice matching the interface language; never substitute a remote or unspecified voice.
+- Bring reception setup, the operator screen, bilingual header, Help and desktop footer in line with the other Browser Kitty tools. Keep ticket controls and navigation available on phones.
+- Show the ticket just issued above the next issue action. At a free counter show which number will be called; while serving, emphasize completing the ticket. Move end and reset under Manage reception.
+- Recover newer queue changes saved to localStorage after an IndexedDB write failure instead of silently loading a stale IndexedDB copy. Existing saved sessions remain compatible.
+- Show the local-processing badge only on desktop reception setup, in its usual position; keep the workspace clear after opening reception.
+- Move the version out of the header; Help lists the version, MIT license and the actual build timestamp in UTC.
+- Document issuing vs. printing paper tickets, running a waiting-room display on a second monitor, and working offline. Refresh the desktop and phone screenshots in both languages.
+- Publish version-changing pushes to `main` after a successful build: tag the exact commit and attach both HTML variants, a ZIP, and a checksum list to its GitHub Release. Pull requests do not publish releases.
+
 ## 1.0.3 - 2026-10-27
 
 - Keep the header version badge visible at narrow widths by truncating only the app title.
 - Remove redundant language-switching instructions from Japanese and English Help. Preserve the adjacent state-retention, accessibility, and dialog guidance where present.
 
-
-## Unreleased
-
-- Hide the informational footer on smartphones while preserving functional navigation and desktop visibility.
-
-
-All notable changes to Queue Board are documented here.
 
 ## 1.0.2 - 2026-10-11
 
@@ -20,7 +26,7 @@ All notable changes to Queue Board are documented here.
 - Lock root/body background scrolling while native dialogs are open, preserving their existing layouts and workflow behavior.
 - Add Japanese/English Help guidance and modal/shield regression checks.
 
-## [Unreleased]
+### Earlier changes present in the v1.0 series
 
 ### Added
 
