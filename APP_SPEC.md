@@ -3,10 +3,8 @@
 
 - Product: Browser Kitty
 - App name: Queue Board / 呼び出し番号
-- Target release: v1.0.3
-- Status: Release
-- Document version: 1.0
-- Scope: v0.1.0–v1.0.0
+- Target release: v1.0.4
+- Scope: v1.0 product specification and v1.0.4 interface
 
 ---
 
@@ -995,7 +993,7 @@ v1.0では単一HTML版を正式成果物とします。
 
 日本語・英語に対応します。
 
-ヘッダーの言語ボタンは切替先を示し、日本語UIでは `EN`、英語UIでは `JA` を表示します。`aria-label` と `title` は日本語UIで `英語に切り替え`、英語UIで `Switch to Japanese` とします。JA→EN→JAでもSession・待ち列・呼び出し状態・履歴フィルタ・CSV保存範囲とファイル名を保持します。プライバシー表示 `完全ローカル処理` / `Fully local processing` と隣接するHelpは維持します。
+ヘッダーの言語ボタンは切替先を示し、日本語UIでは `EN`、英語UIでは `JA` を表示します。`aria-label` と `title` は日本語UIで `英語に切り替え`、英語UIで `Switch to Japanese` とします。JA→EN→JAでもSession・待ち列・呼び出し状態・履歴フィルタ・CSV保存範囲とファイル名を保持します。PCではメイン領域上部のプライバシー表示 `完全ローカル処理` / `Fully local processing` を維持します。ヘルプはヘッダーの「？」から開きます。
 
 アプリ名:
 
@@ -1617,6 +1615,12 @@ Native modal dialogs lock background page scrolling while open. Existing Help an
 
 Confirmation dialogs use a fixed header and a shrinkable scrolling body so both actions remain reachable on short screens. This changes layout only; confirmation state and dismissal behavior are unchanged.
 
-## Informational footer on smartphones
+## v1.0.4 の操作画面と配布
 
-Hide only the main informational footer using the existing smartphone layout query `(max-width: 600px)`. Preserve functional navigation, desktop footer, existing local-processing wording and Help content. No build information is added.
+- 最初の画面では開始番号・窓口数と受付開始の操作を優先します。窓口名、呼び出し音、待合画面は必要な場合に設定します。
+- 発券後は直近に発行した番号を大きく表示し、次の番号は発券ボタンに表示します。空き窓口のボタンには次に呼ぶ番号を表示します。受付の終了とリセットは「受付の管理」にまとめます。
+- 発券と呼び出しは別の操作です。新しい番号を発行しても、窓口へ自動では割り当てません。紙の番号札の作成・印刷でも待ち列は変わりません。
+- 日英のタイトルには同じフォント指定とサイズを使い、ヘッダーにはバージョンを表示しません。ヘルプは ×、Esc、ダイアログ外のクリックで閉じられ、末尾でバージョン・MITライセンス・ビルド時刻（UTC）を確認できます。小さい画面では説明用フッターを隠し、受付中の操作・待ち列・履歴ナビは残します。
+- 待合画面には窓口と呼び出し番号を表示し、操作用ボタンは出しません。繰り返しの呼び出し、不在、再度列に並ぶ場合の挙動は変わりません。
+- 通常の保存先（IndexedDB）への書き込み失敗時、予備のlocalStorageに新しい受付が保存されていれば、古いIndexedDBの記録より優先します。保存形式は従来どおりで、同時に複数のタブから受付を編集する機能ではありません。
+- 対象バージョンが変わった `main` のpushで検証ビルドに成功した場合にのみ、そのコミットへ自動タグを付けてGitHub Releaseを公開します。配布物は通常版HTML、自己展開版HTML、ZIP、`SHA256SUMS.txt` です。

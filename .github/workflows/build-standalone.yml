@@ -19,6 +19,7 @@ on:
       - "scripts/build-self-extract.ps1"
       - "scripts/verify-self-extract.ps1"
       - ".github/workflows/build-standalone.yml"
+      - ".github/workflows/deploy-pages.yml"
 
 permissions:
   contents: read
@@ -30,6 +31,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Test release logic without publishing
+        run: python tests/version-release.test.py
 
       - name: Setup Node.js
         uses: actions/setup-node@v6

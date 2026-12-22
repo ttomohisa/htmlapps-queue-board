@@ -78,37 +78,7 @@
     }
     .brand-mark img { width: 100%; height: 100%; display: block; }
     .brand-copy { min-width: 0; }
-    .brand-name { display: flex; align-items: center;
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.2;
-      letter-spacing: .01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    #brandName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .version-badge { flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
-    }
-    .brand-meta {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .brand-name { margin: 0; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; }
     .header-actions { flex-shrink: 0; margin-left: auto; display: flex; align-items: center; gap: 12px; }
     .button {
       border: 1px solid var(--line);
@@ -1638,6 +1608,48 @@
       }
     }
 
+
+    /* Reception desk: keep ticket handoff and the next counter action in view. */
+    #operatorView .session-bar { flex-flow: row wrap; justify-content: flex-start; gap: 8px 16px; padding: 8px 0; border: 0; box-shadow: none; background: transparent; }
+    #operatorView .session-actions { margin-inline-start: auto; width: auto; }
+    #operatorView .action-panel, #operatorView .counter-card { container-type: inline-size; min-height: 0; padding: 16px; border-radius: 10px; box-shadow: none; }
+    #operatorView .ticket-readout { margin: 12px 0; }
+    #operatorView .readout-label, #operatorView .counter-empty { color: var(--muted); font-size: 13px; }
+    #operatorView .big-number, #operatorView .counter-current-number { display: block; text-align: left; margin: 3px 0 0; font-size: clamp(32px, 22cqi, 62px); line-height: 1.05; letter-spacing: 0; }
+    #operatorView .panel-actions { margin-top: 0; }
+    #operatorView .manual-entry, #operatorView .session-management { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+    #operatorView .manual-entry { margin-top: 6px; }
+    #operatorView .manual-entry summary, #operatorView .session-management summary { padding-inline: 0; }
+    #operatorView .manual-form { padding-inline: 0; }
+    #operatorView .manual-entry summary, #operatorView .session-management summary { min-height: 44px; padding-block: 12px; cursor: pointer; }
+    #operatorView .counter-card { align-self: start; }
+    #operatorView .counter-card-status { border-radius: 4px; }
+    #operatorView .counter-current-number { margin-top: 12px; }
+    #operatorView .counter-empty { margin: 12px 0 0; }
+    #operatorView .counter-card-actions { margin-top: 12px; }
+    #operatorView .counter-card-actions .complete-action { grid-column: 1 / -1; }
+    #operatorView .counter-card-actions .remove-active { grid-column: 1 / -1; justify-self: end; min-height: 44px; border: 0; background: transparent; }
+    #operatorView .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding-block: 10px; border-block: 1px solid var(--line); }
+    #operatorView .metric { padding: 2px; }
+    #operatorView .metric-value { font-size: 22px; }
+    #operatorView .session-management { color: var(--muted); font-size: 14px; }
+    #operatorView .session-management summary { width: fit-content; font-weight: 700; }
+    #operatorView .management-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 2px 12px; }
+    #operatorView .queue-panel { box-shadow: none; border-radius: 10px; }
+    #operatorView .empty-state { min-height: 0; padding: 12px 0; border: 0; background: transparent; text-align: left; }
+    @media (max-width: 600px) {
+      #operatorView { gap: 12px; }
+      #operatorView .session-actions { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+      #operatorView .session-actions .display-status { padding-inline: 0; background: transparent; }
+      #operatorView .session-bar .button { width: auto; font-size: 12px; }
+      #operatorView .session-bar { gap: 5px 10px; }
+      #operatorView .ticket-readout { margin: 6px 0 10px; }
+      #operatorView .big-number { font-size: clamp(36px, 18cqi, 52px); }
+      #operatorView .action-panel, #operatorView .counter-card { padding: 12px; }
+      #operatorView .operator-workspace { gap: 14px; }
+      #operatorView .manual-entry summary { padding-block: 10px; }
+    }
+
     /* Queue Board v0.8.0 ticket printing */
     .print-view {
       display: grid;
@@ -1840,7 +1852,60 @@
       }
     }
 
-      @media (max-width: 600px) { body > footer { display: none; } }
+    /* Reception setup: essential decisions first, optional equipment settings below. */
+    .queue-intro { justify-content: flex-end; }
+    .header-actions { gap: 2px; }
+    .header-actions button, .dialog-close { min-width: 44px; min-height: 44px; }
+    .brand-name { white-space: normal; }
+    .setup-card { padding: clamp(20px, 4vw, 36px); border-radius: 12px; box-shadow: none; }
+    .setup-card > p { margin: 6px 0 24px; font-size: 14px; }
+    .setup-fields { display:grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 16px; align-items:start; }
+    .setup-fields .field { min-width: 0; }
+    .setup-fields input, .setup-fields select { width:100%; min-height:48px; border-radius:7px; }
+    .setup-fields .error-text:empty { display:none; }
+    .setup-fields .field-help { font-variant-numeric:tabular-nums; }
+    .setup-actions { margin: 18px 0 20px; }
+    .setup-actions .button { border-radius:7px; }
+    .setup-options { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+    .setup-options > summary { padding: 14px 4px 6px; min-height: 44px; color:var(--accent); font-size:14px; font-weight:600; cursor:pointer; }
+    .setup-options-body { padding:12px 0 0; }
+    .setup-options-body .sound-setup { border:0; border-radius:0; box-shadow:none; padding:16px 0; background:none; }
+    .setup-options-body h3 { margin:12px 0 4px; font-size:14px; }
+    .setup-options-body .display-settings-grid { padding:0; }
+    @media (max-width:600px), (pointer:coarse) and (max-height:520px) {
+      body > footer, .queue-intro { display:none; }
+    }
+    @media (max-width:520px) {
+      .header-inner { gap:5px; padding-inline:10px; }
+      .header-actions { gap:0; }
+      .brand { gap:7px; }
+      .brand-mark { width:32px; height:32px; }
+      .brand-name { font-size:16px; }
+      .setup-card { padding:20px 16px 10px; }
+      .setup-fields { gap:12px; }
+      .setup-card > p { margin-bottom:18px; }
+    }
+    .build-details { box-shadow:none; border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
+
   </style>
 </head>
 <body>
@@ -1851,8 +1916,7 @@
           <img id="appBrandIcon" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHZpZXdCb3g9IjMxLjU2MjUgMzEuNTYyNSA1NzYuODc1IDU3Ni44NzUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cmVjdCB4PSIzMiIgeT0iMzIiIHdpZHRoPSI1NzYiIGhlaWdodD0iNTc2IiByeD0iMTQ0IiBmaWxsPSIjMTY2MjRmIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjI2Ij48cmVjdCB4PSIxMTMiIHk9IjE2MiIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIyMTEiIHJ4PSIxNiIgc3Ryb2tlLXdpZHRoPSIyOCIvPjxwYXRoIGQ9Im0xODAgMTAydjU5bTI3NS01OXY1OW03MyA3MCAzMi0zMG0tMzAgNzJoNDNtLTQ1IDQyIDMxIDI5IiBzdHJva2Utd2lkdGg9IjIyIi8+PHJlY3QgeD0iMTYyIiB5PSIyMTciIHdpZHRoPSI3MCIgaGVpZ2h0PSIxMDciIHJ4PSIyMSIvPjxwYXRoIGQ9Im0yNzIgMjMxYzEtMTAgOS0xNyAyMC0xN2gyMmMxNCAwIDIzIDggMjMgMjAgMCAxNS04IDIzLTIwIDMybC0yNiAyMGMtMTIgOS0xOCAxOC0xOCAzN2g2M20zMy0xMDZoNzVsLTYxIDEwNyIvPjwvZz48Y2lyY2xlIGN4PSIxNzUiIGN5PSI0NDEiIHI9IjM2Ii8+PGNpcmNsZSBjeD0iMjY3IiBjeT0iNDU0IiByPSIzMiIvPjxjaXJjbGUgY3g9IjM0OCIgY3k9IjQ2OSIgcj0iMjgiLz48cGF0aCBkPSJNMjQxIDU1NkgxMDZ2LTIxYzAtMjkgMjMtNTEgNTAtNTFoMzVjMjggMCA1MCAyMiA1MCA1MXpNMzI0IDU1NmgtMTUtMjctMTgtOWMtMS00LTEtOC0xLTExIDAtNyAwLTE0LTEtMjAtMS03LTQtMTQtNy0yMC0yLTMtNS02LTYtMTAgOC0zIDE4LTIgMjctMnMxOS0xIDI3IDJjMjEgNSAzMCAyMiAzMCA0MiAwIDUgMSAxNSAwIDE5ek0zOTggNTU1Yy00IDItMTQgMS0xOCAxaC0yOWMtNSAwLTEwIDEtMTQgMC0xLTMtMS02LTEtOSAwLTUgMS0xMSAwLTE3cy0zLTEyLTYtMThjLTEtMy00LTUtNS04IDctMyAxNi0yIDI0LTIgNyAwIDE1LTEgMjIgMSAxNyA0IDI3IDE5IDI3IDM2IDAgNCAxIDE0LTEgMTZ6Ii8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTEgNDgzIDQ4NSkiPjxyZWN0IHg9IjQzNCIgeT0iNDE5IiB3aWR0aD0iOTgiIGhlaWdodD0iMTMyIiByeD0iNyIvPjxnIGZpbGw9IiMxNjYyNGYiPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjQxOSIgcj0iMTQuNSIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjU1MSIgcj0iMTQuNSIvPjwvZz48cGF0aCBkPSJtNDYzIDQ3MGg0MW0tNDEgMjdoNDEiIHN0cm9rZT0iIzE2NjI0ZiIgc3Ryb2tlLXdpZHRoPSIxMyIvPjwvZz48L3N2Zz4=" alt="">
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">呼び出し番号</span><span class="version-badge" id="versionBadge">v1.0.3</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">番号を発行して、順番に呼び出す</p>
+          <h1 class="brand-name" id="brandName">呼び出し番号</h1>
         </div>
       </div>
       <div class="header-actions">
@@ -1868,23 +1932,19 @@
   </header>
 
   <main class="main queue-main">
-    <section class="page-intro queue-intro" aria-labelledby="heroTitle">
-      <div>
-        <h2 id="heroTitle" data-i18n="introTitle">その場で使える呼び出し番号</h2>
-        <p data-i18n="lead">番号を発行し、1〜4窓口で同じ待ち列を順番に処理します。不在対応や手動追加も1画面で完結します。</p>
-      </div>
+    <div class="page-intro queue-intro">
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
+    </div>
 
     <!-- APP:BEGIN Queue Board v1.0.0 -->
     <section class="queue-card persistence-gate" id="persistenceGate" aria-live="polite">
       <div class="persistence-gate-inner">
         <span class="persistence-spinner" aria-hidden="true"></span>
         <strong data-i18n="checkingSavedSession">端末内の受付を確認しています</strong>
-        <span class="field-help" data-i18n="checkingSavedSessionBody">保存済みの進行中Sessionがないか確認します。</span>
+        <span class="field-help" data-i18n="checkingSavedSessionBody">前回の受付があれば再開できます。</span>
       </div>
     </section>
 
@@ -1912,39 +1972,42 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h12"/><path d="m13 8 4 4-4 4"/></svg>
           <span data-i18n="resumeSession">受付を再開</span>
         </button>
-        <button class="button danger" id="discardSavedSessionButton" type="button" data-i18n="startNewSession">新しく始める</button>
+        <button class="button danger" id="discardSavedSessionButton" type="button" data-i18n="discardReception">保存した受付を破棄</button>
       </div>
     </section>
 
 
     <section class="queue-card setup-card" id="setupView" hidden aria-labelledby="setupTitle">
-      <h2 id="setupTitle" data-i18n="setupTitle">受付を始める</h2>
-      <p data-i18n="setupBody">開始番号と窓口を設定します。窓口は1〜4個まで使えます。</p>
+      <h2 id="setupTitle" data-i18n="setupTitle">受付の準備</h2>
+      <p data-i18n="setupBody">最初に発行する番号と、受付に使う窓口の数を選んでください。</p>
       <form id="setupForm" novalidate>
+        <div class="setup-fields">
         <label class="field" for="startNumber">
           <span class="field-label" data-i18n="startNumberLabel">開始番号</span>
           <input class="number-input" id="startNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="001" aria-describedby="startNumberHelp startNumberError">
-          <span class="field-help" id="startNumberHelp" data-i18n="startNumberHelp">例: 001。0〜999999の整数を入力できます。</span>
+          <span class="field-help" id="startNumberHelp" data-i18n="startNumberHelp">0〜999999</span>
           <span class="error-text" id="startNumberError" role="alert"></span>
         </label>
-
-        <fieldset class="counter-setup">
-          <legend data-i18n="counterSettings">窓口設定</legend>
-          <div class="counter-setup-grid">
-            <label class="field" for="counterCount">
-              <span class="field-label" data-i18n="counterCountLabel">窓口数</span>
-              <select class="select-input" id="counterCount">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-              </select>
-              <span class="field-help" data-i18n="counterCountHelp">同じ画面で最大4窓口まで操作できます。</span>
-            </label>
+          <label class="field" for="counterCount">
+            <span class="field-label" data-i18n="counterCountLabel">窓口数</span>
+            <select class="select-input" id="counterCount">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+        </div>
+        <div class="setup-actions">
+          <button class="button primary large with-icon" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span data-i18n="startSession">受付を開始</span>
+          </button>
+        </div>
+        <details class="setup-options">
+          <summary data-i18n="setupOptions">窓口名・呼び出し音・待合画面</summary>
+          <div class="setup-options-body">
             <div class="counter-name-fields" id="counterNameFields" aria-live="polite"></div>
-          </div>
-        </fieldset>
-
         <div class="sound-setup">
           <div class="sound-setup-main">
             <span class="sound-setup-title" data-i18n="soundSettingTitle">呼び出し音</span>
@@ -1961,9 +2024,7 @@
             </button>
           </div>
         </div>
-
-        <details class="display-settings">
-          <summary data-i18n="displaySettings">表示画面の設定</summary>
+            <h3 data-i18n="displaySettings">待合画面の設定</h3>
           <div class="display-settings-grid">
             <label class="field" for="displayTitleInput">
               <span class="field-label" data-i18n="displayTitleLabel">表示タイトル</span>
@@ -1985,16 +2046,9 @@
               <span data-i18n="showWaitingCountLabel">待ち人数を表示</span>
             </label>
           </div>
+          </div>
         </details>
-
-        <div class="setup-actions">
-          <button class="button primary large with-icon" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span data-i18n="startSession">受付を開始</span>
-          </button>
-        </div>
       </form>
-      <div class="notice" data-i18n="setupNote">受付状態はこの端末内へ自動保存されます。再読み込みしても、進行中の受付を再開できます。</div>
     </section>
 
     <section class="operator-shell" id="operatorView" hidden aria-labelledby="operatorTitle">
@@ -2006,19 +2060,15 @@
             <div class="session-meta"><span data-i18n="startedAt">開始</span>: <span id="sessionStartedAt">--:--</span> · <span id="sessionCounterSummary">1窓口</span></div>
           </div>
         </div>
+        <span class="save-status" id="saveStatus" data-state="saved">
+          <span class="save-status-dot" aria-hidden="true"></span>
+          <span id="saveStatusText" data-i18n="saveStatusSaved">保存済み</span>
+        </span>
         <div class="session-actions">
-          <span class="save-status" id="saveStatus" data-state="saved">
-            <span class="save-status-dot" aria-hidden="true"></span>
-            <span id="saveStatusText" data-i18n="saveStatusSaved">保存済み</span>
-          </span>
           <span class="display-status" id="operatorDisplayStatus">
             <span class="display-status-dot" aria-hidden="true"></span>
             <span id="operatorDisplayStatusText" data-i18n="displayDisconnected">表示画面 未接続</span>
           </span>
-          <button class="button with-icon sound-status-button" id="toggleSoundButton" type="button" aria-pressed="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 20h4"/></svg>
-            <span id="toggleSoundButtonText" data-i18n="soundOn">呼び出し音 ON</span>
-          </button>
           <button class="button with-icon" id="openDisplayButton" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
             <span data-i18n="openDisplay">表示画面を開く</span>
@@ -2027,42 +2077,29 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 5v14"/></svg>
             <span data-i18n="openHistory">履歴</span>
           </button>
-          <button class="button danger with-icon end-session-button" id="endSessionButton" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M10 12h8"/><path d="m15 9 3 3-3 3"/></svg>
-            <span data-i18n="endSession">受付を終了</span>
-          </button>
-          <button class="button danger with-icon" id="resetButton" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.7-7.2L4 10"/></svg>
-            <span data-i18n="resetSession">受付をリセット</span>
-          </button>
         </div>
       </div>
 
       <p class="notice" id="sessionTransitionStatus" role="status" data-i18n="sessionTransitionSaving" hidden>受付データを保存しています。完了まで番号操作をお待ちください。</p>
 
-      <div class="metrics" data-mobile-page="operate" aria-live="polite">
-        <div class="queue-card metric"><span class="metric-value" id="waitingCount">0</span><span class="metric-label" data-i18n="waitingCount">待ち</span></div>
-        <div class="queue-card metric"><span class="metric-value" id="currentMetric">0</span><span class="metric-label" data-i18n="activeCounterCount">対応中</span></div>
-        <div class="queue-card metric"><span class="metric-value" id="completedCount">0</span><span class="metric-label" data-i18n="completedCount">完了</span></div>
-        <div class="queue-card metric"><span class="metric-value" id="issuedCount">0</span><span class="metric-label" data-i18n="issuedCount">登録</span></div>
-      </div>
-
       <div class="operator-workspace" data-mobile-page="operate">
         <section class="queue-card action-panel" aria-labelledby="issueTitle">
-          <p class="panel-kicker" data-i18n="nextTicket">次の発行番号</p>
-          <h2 class="panel-title" id="issueTitle" data-i18n="issueTitle">番号を発行</h2>
-          <div class="big-number" id="nextNumber">001</div>
+          <h2 class="panel-title" id="issueTitle" data-i18n="issueTitle">発券</h2>
+          <div class="ticket-readout" id="nextIssuePanel">
+            <span class="readout-label" data-i18n="nextTicket">次に発行する番号</span>
+            <strong class="big-number" id="nextNumber">001</strong>
+          </div>
+          <div class="ticket-readout" id="lastIssuedPanel" hidden>
+            <span class="readout-label" data-i18n="justIssued">最後に発行した番号</span>
+            <strong class="big-number" id="lastIssuedNumber">001</strong>
+          </div>
           <div class="panel-actions">
             <button class="button primary large with-icon" id="issueButton" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              <span data-i18n="issueTicket">番号を発行</span>
+              <span id="issueButtonText">番号を発行</span>
             </button>
           </div>
           <p class="notice" id="numberExhaustedNote" data-i18n="numberExhaustedNote" hidden>連番は999999で終了です。未使用番号は手動で追加できます。連番を再開するには新しい受付を開始してください。</p>
-          <div class="issue-summary" id="lastIssuedPanel" hidden>
-            <span class="issue-summary-label" data-i18n="justIssued">今追加した番号</span>
-            <span class="issue-summary-number" id="lastIssuedNumber">001</span>
-          </div>
           <details class="manual-entry">
             <summary data-i18n="manualAddSummary">番号を手動で待ち列へ追加</summary>
             <form class="manual-form" id="manualAddForm" novalidate>
@@ -2080,12 +2117,36 @@
           <div class="counters-heading">
             <div>
               <h2 class="panel-title" id="countersTitle" data-i18n="countersTitle">窓口</h2>
-              <p data-i18n="countersBody">各窓口から待ち列の先頭を呼び出します。</p>
-            </div>
+              </div>
           </div>
           <div class="counters-grid" id="countersGrid" data-count="1"></div>
         </section>
       </div>
+
+      <div class="metrics" data-mobile-page="operate" aria-live="polite">
+        <div class="metric"><span class="metric-value" id="waitingCount">0</span><span class="metric-label" data-i18n="waitingCount">待ち</span></div>
+        <div class="metric"><span class="metric-value" id="currentMetric">0</span><span class="metric-label" data-i18n="activeCounterCount">対応中</span></div>
+        <div class="metric"><span class="metric-value" id="completedCount">0</span><span class="metric-label" data-i18n="completedCount">完了</span></div>
+        <div class="metric"><span class="metric-value" id="issuedCount">0</span><span class="metric-label" data-i18n="issuedCount">発行済み</span></div>
+      </div>
+
+      <details class="session-management" data-mobile-page="operate">
+        <summary data-i18n="receptionManagement">受付の管理</summary>
+        <div class="management-actions">
+          <button class="button with-icon sound-status-button" id="toggleSoundButton" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 20h4"/></svg>
+            <span id="toggleSoundButtonText" data-i18n="soundOn">呼び出し音 ON</span>
+          </button>
+          <button class="button danger with-icon end-session-button" id="endSessionButton" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M10 12h8"/><path d="m15 9 3 3-3 3"/></svg>
+            <span data-i18n="endSession">受付を終了</span>
+          </button>
+          <button class="button danger with-icon" id="resetButton" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 1 0 1.7-7.2L4 10"/></svg>
+            <span data-i18n="resetSession">受付をリセット</span>
+          </button>
+        </div>
+      </details>
 
       <section class="queue-card queue-panel" data-mobile-page="queue" aria-labelledby="waitingTitle">
         <div class="queue-panel-head">
@@ -2097,7 +2158,6 @@
         <ol class="ticket-list" id="waitingList"></ol>
         <div class="empty-state" id="waitingEmpty">
           <strong data-i18n="waitingEmptyTitle">待っている番号はありません。</strong>
-          <span data-i18n="waitingEmptyBody">番号を発行するか、手動で追加するとここに表示されます。</span>
         </div>
       </section>
 
@@ -2111,7 +2171,6 @@
         <ul class="ticket-list" id="absentList"></ul>
         <div class="empty-state" id="absentEmpty">
           <strong data-i18n="absentEmptyTitle">不在の番号はありません。</strong>
-          <span data-i18n="absentEmptyBody">呼び出し中の番号を「不在」にすると、ここへ移動します。</span>
         </div>
       </section>
       <div class="sr-only" id="liveStatus" aria-live="polite" aria-atomic="true"></div>
@@ -2336,7 +2395,7 @@
     </button>
   </nav>
 
-  <footer><span id="footerName">Queue Board</span> · MIT License · <span data-i18n="footer">呼び出しはブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.4</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-queue-board" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
@@ -2370,28 +2429,43 @@
       <!-- APP:HELP:BEGIN Queue Board v1.0.1 -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
-        <li data-i18n="helpLanguage">表示言語を変更しても、待ち列・呼び出し状態・履歴の絞り込み・CSVの保存範囲とファイル名は保持されます。</li>
-        <li data-i18n="helpStep1">開始番号と窓口数、必要なら各窓口名と表示画面設定を決めて受付を開始します。</li>
-        <li data-i18n="helpStep2">「番号を発行」、または手動追加で待ち列へ番号を登録します。</li>
-        <li data-i18n="helpStep3">「表示画面を開く」で待合向けDisplayを別ウィンドウに開きます。外部モニターへ移動して使えます。</li>
-        <li data-i18n="helpStep4">空いている窓口の「次を呼ぶ」で、Displayへ番号と窓口がリアルタイム反映されます。</li>
+        <li data-i18n="helpStep1">開始番号と窓口数を選び、「受付を開始」を押します。窓口名、呼び出し音、待合画面の設定はその下で変更できます。</li>
+        <li data-i18n="helpStep2">「001 番を発行」のように表示されるボタンで番号を発行し、お客さまに伝えます。決まった番号を使うときは手動で追加できます。</li>
+        <li data-i18n="helpStep4">空いている窓口で次の人を呼ぶと、待合画面に番号と窓口名が出ます。対応が終わったら完了にします。</li>
+        <li data-i18n="helpStep3">待合に番号を見せるときは、待合画面を開いて外部モニターに移します。</li>
         <li data-i18n="helpStep5">ヘッダーのプリンターアイコンから番号札を作成し、印刷プレビューを確認してブラウザから印刷できます。</li>
-        <li data-i18n="helpCsvExport">履歴のCSVは「すべて」または「現在の絞り込み」を選び、件数とファイル名を確認して保存します。サマリーは常にすべてを保存します。ファイル名は履歴とサマリーで共通で、同じ受付の終了後も保持します。再読み込みや新しい受付で初期値に戻ります。</li>
-        <li data-i18n="helpMobileNavigation">スマートフォンでは下部の「操作 / 待ち列 / 履歴」で画面を切り替えます。</li>
       </ol>
+      <h3 data-i18n="helpRecords">履歴と表示</h3>
+      <ul>
+        <li data-i18n="helpMobileNavigation">スマートフォンでは下部の「操作 / 待ち列 / 履歴」で画面を切り替えます。</li>
+        <li data-i18n="helpCsvExport">履歴のCSVは「すべて」または「現在の絞り込み」を選び、件数とファイル名を確認して保存します。サマリーは常にすべてを保存します。ファイル名は履歴とサマリーで共通で、同じ受付の終了後も保持します。再読み込みや新しい受付で初期値に戻ります。</li>
+        <li data-i18n="helpLanguage">表示言語を変更しても、待ち列・呼び出し状態・履歴の絞り込み・CSVの保存範囲とファイル名は保持されます。</li>
+      </ul>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
-      <p data-i18n="helpPrivacyBody">Ticket番号、窓口設定、表示設定、操作状態は同一ブラウザ内で処理します。外部API、分析、テレメトリーを使用せず、Sessionデータを外部へ送信しません。</p>
+      <p data-i18n="helpPrivacyBody">受付番号と履歴はこのブラウザに保存します。外部への送信やアクセス解析はありません。</p>
       <h3 data-i18n="helpNotesTitle">対応・制約</h3>
       <ul>
-        <li data-i18n="helpNoteDisplay">DisplayはOperatorと同じブラウザ内の別ウィンドウで同期します。受付データを別端末やサーバーへ送信しません。</li>
-        <li data-i18n="helpNoteFeatures">Fullscreen / Wake Lockは対応ブラウザでのみ利用できます。非対応でも受付・呼び出しは利用できます。</li>
-        <li data-i18n="helpNotePrinting">番号札作成は現在のSessionと独立して利用でき、A4 / Letterに対応します。印刷結果はブラウザやプリンター設定で変わる場合があります。</li>
+        <li data-i18n="helpNoteDisplay">受付を操作するタブは1つだけにしてください。同じ受付を複数のタブで操作すると、発券や対応の記録を上書きすることがあります。待合用には同じ端末で待合画面を開きます。別の端末とは同期しません。</li>
+        <li data-i18n="helpNoteFeatures">待合画面の全画面表示・画面点灯の維持には対応ブラウザが必要です。非対応でも番号は呼び出せます。</li>
+        <li data-i18n="helpNotePrinting">番号札は受付を開始する前でも作れます。用紙はA4とLetterに対応します。印刷結果はブラウザやプリンター設定で変わる場合があります。</li>
         <li data-i18n="helpBrowserSupport">Chrome / Edgeを主対象とし、Safari / Firefoxは可能な範囲で対応します。</li>
         <li data-i18n="helpSessionTransition">受付の終了・リセット・保存済み受付の破棄中は番号操作を一時停止します。保存に失敗した場合は受付状態を保持します。画面の案内を確認して再試行してください。</li>
         <li data-i18n="helpNumberLimit">連番は999999で終了し、000には戻りません。未使用番号の手動追加は引き続き利用できます。連番の再開には新しい受付が必要です。</li>
-        <li data-i18n="helpStorageRisk">進行中Sessionはこの端末のブラウザ保存領域に保存します。サイトデータの削除や保存制限がある環境では復旧できない場合があります。</li>
+        <li data-i18n="helpStorageRisk">ページを開き直すと保存済みの受付を再開できます。サイトデータを削除した場合や保存が制限されている場合は復元できないことがあります。</li>
       </ul>
-      <p class="dialog-note" data-i18n="helpOffline">受付データ処理とDisplay同期にはサーバー通信を使いません。配布用の単一HTMLはオフラインでも利用できます。</p>
+      <p data-i18n="helpOffline">ダウンロードしたHTMLはオフラインでも使えます。</p>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+        </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -2400,8 +2474,8 @@
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Queue Board","nameJa":"呼び出し番号","slug":"queue-board","version":"1.0.3","description":"Issue numbered tickets, keep a waiting queue, and call people in order from one browser.","descriptionJa":"番号を発行し、待ち列を管理して、順番に呼び出すためのブラウザー用ツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-queue-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-11-22T16:15:00.1907591Z","app":{"name":"Queue Board","slug":"queue-board","version":"1.0.3"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Queue Board","nameJa":"呼び出し番号","slug":"queue-board","version":"1.0.4","description":"Issue numbered tickets, keep a waiting queue, and call people in order from one browser.","descriptionJa":"番号を発行し、待ち列を管理して、順番に呼び出すためのブラウザー用ツールです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-queue-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-22T15:49:47.0226679Z","app":{"name":"Queue Board","slug":"queue-board","version":"1.0.4"},"dependencies":[]};
       // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
@@ -2510,17 +2584,17 @@
           helpLanguage: '表示言語を変更しても、待ち列・呼び出し状態・履歴の絞り込み・CSVの保存範囲とファイル名は保持されます。',
           helpTitle: '使い方と注意事項', close: '閉じる',
           localBadge: '完全ローカル処理',
-          introTitle: 'その場で使える呼び出し番号',
+          setupOptions: '窓口名・呼び出し音・待合画面', helpRecords: '履歴と表示', buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時',
           lead: '番号を発行し、1〜4窓口で同じ待ち列を順番に処理します。不在対応や手動追加も1画面で完結します。',
-          setupTitle: '受付を始める',
-          setupBody: '開始番号と窓口を設定します。窓口は1〜4個まで使えます。',
+          setupTitle: '受付の準備',
+          setupBody: '最初に発行する番号と、受付に使う窓口の数を選んでください。',
           startNumberLabel: '開始番号',
-          startNumberHelp: '例: 001。0〜999999の整数を入力できます。',
+          startNumberHelp: '0〜999999',
           counterSettings: '窓口設定',
           counterCountLabel: '窓口数',
           counterCountHelp: '同じ画面で最大4窓口まで操作できます。',
           counterNameLabel: '窓口 {number} の名前',
-          displaySettings: '表示画面の設定',
+          displaySettings: '待合画面の設定',
           displayTitleLabel: '表示タイトル',
           recentCallCountLabel: '最近呼んだ番号',
           recentNone: '表示しない',
@@ -2562,18 +2636,18 @@
           startSession: '受付を開始',
           setupNote: '受付状態はこの端末内へ自動保存されます。再読み込みしても、進行中の受付を再開できます。',
           checkingSavedSession: '端末内の受付を確認しています',
-          checkingSavedSessionBody: '保存済みの進行中Sessionがないか確認します。',
+          checkingSavedSessionBody: '前回の受付があれば再開できます。',
           recoveryTitle: '進行中の受付があります',
           recoveryBody: '前回の受付状態がこの端末に保存されています。',
           recoveryStarted: '開始',
           recoveryWaiting: '待ち',
           recoveryCounters: '窓口',
           resumeSession: '受付を再開',
-          startNewSession: '新しく始める',
+          startNewSession: '新しく始める', discardReception: '保存した受付を破棄',
           resumeSuccess: '保存されていた受付を再開しました。',
           discardSavedTitle: '保存されている受付を破棄しますか？',
           discardSavedBody: '進行中として保存されている受付を破棄し、新しい受付の設定画面へ進みます。',
-          discardSavedConfirm: '破棄して新しく始める',
+          discardSavedConfirm: '破棄して保存した受付を破棄',
           savedSessionDiscarded: '保存されていた受付を破棄しました。',
           sessionTransitionSaving: '受付データを保存しています。完了まで番号操作をお待ちください。',
           resetSaveFailed: '受付をリセットできませんでした。現在の受付は保持されています。ストレージ設定や空き容量を確認して再試行してください。',
@@ -2588,14 +2662,14 @@
           settingsSaveFailed: '設定を端末へ保存できませんでした。ブラウザのストレージ設定や空き容量を確認してください。',
           loadFailed: '保存済みの受付を読み込めませんでした。新しい受付は開始できますが、自動保存が利用できない可能性があります。',
           sessionRunning: '受付中', startedAt: '開始', resetSession: '受付をリセット',
-          counterSummary: '{count}窓口',
-          waitingCount: '待ち', activeCounterCount: '対応中', completedCount: '完了', issuedCount: '登録',
-          nextTicket: '次の発行番号', issueTitle: '番号を発行', issueTicket: '番号を発行', justIssued: '今追加した番号',
+          counterSummary: '{count}窓口', counterSummaryOne: '1窓口', receptionManagement: '受付の管理',
+          waitingCount: '待ち', activeCounterCount: '対応中', completedCount: '完了', issuedCount: '発行済み',
+          nextTicket: '次に発行する番号', issueTitle: '発券', issueTicket: '番号を発行', issueTicketNumber: '{number} 番を発行', justIssued: '最後に発行した番号',
           manualAddSummary: '番号を手動で待ち列へ追加', manualNumberLabel: '追加する番号', manualAddButton: '待ち列に追加',
           countersTitle: '窓口', countersBody: '各窓口から待ち列の先頭を呼び出します。',
           counterAvailable: '空き', counterBusyStatus: '対応中',
           currentNumber: '呼び出し中',
-          callNext: '次を呼ぶ', recall: 'もう一度呼ぶ', complete: '完了', markAbsent: '不在', deleteTicket: '削除',
+          callNext: '次を呼ぶ', callNumber: '{number} 番を呼ぶ', counterEmpty: '呼び出せる番号はありません', recall: 'もう一度呼ぶ', complete: '対応を完了', markAbsent: '不在にする', deleteTicket: '削除',
           waitingTitle: '待機中', waitingBody: '上から順番に呼び出します。',
           waitingEmptyTitle: '待っている番号はありません。', waitingEmptyBody: '番号を発行するか、手動で追加するとここに表示されます。',
           absentTitle: '不在', absentBody: '戻ってきた番号は待ち列の末尾へ戻せます。',
@@ -2603,23 +2677,23 @@
           returnToWaiting: '待ち列へ戻す', acceptedAt: '受付', calls: '呼出',
           mobileNavLabel: '受付画面のナビゲーション', mobileOperate: '操作', mobileQueue: '待ち列', mobileHistory: '履歴',
           helpBasicsTitle: '基本操作',
-          helpStep1: '開始番号と窓口数、必要なら各窓口名と表示画面設定を決めて受付を開始します。',
-          helpStep2: '「番号を発行」、または手動追加で待ち列へ番号を登録します。',
-          helpStep3: '「表示画面を開く」で待合向けDisplayを別ウィンドウに開きます。外部モニターへ移動して使えます。',
-          helpStep4: '空いている窓口の「次を呼ぶ」で、Displayへ番号と窓口がリアルタイム反映されます。',
+          helpStep1: '開始番号と窓口数を選び、「受付を開始」を押します。窓口名、呼び出し音、待合画面の設定はその下で変更できます。',
+          helpStep2: '「001 番を発行」のように表示されるボタンで番号を発行し、お客さまに伝えます。決まった番号を使うときは手動で追加できます。',
+          helpStep3: '待合に番号を見せるときは、待合画面を開いて外部モニターに移します。',
+          helpStep4: '空いている窓口で次の人を呼ぶと、待合画面に番号と窓口名が出ます。対応が終わったら完了にします。',
           helpStep5: 'ヘッダーのプリンターアイコンから番号札を作成し、印刷プレビューを確認してブラウザから印刷できます。',
           helpCsvExport: '履歴のCSVは「すべて」または「現在の絞り込み」を選び、件数とファイル名を確認して保存します。サマリーは常にすべてを保存します。ファイル名は履歴とサマリーで共通で、同じ受付の終了後も保持します。再読み込みや新しい受付で初期値に戻ります。',
           helpMobileNavigation: 'スマートフォンでは下部の「操作 / 待ち列 / 履歴」で画面を切り替えます。',
           helpPrivacyTitle: 'プライバシー',
-          helpPrivacyBody: 'Ticket番号、窓口設定、表示設定、操作状態は同一ブラウザ内で処理します。外部API、分析、テレメトリーを使用せず、Sessionデータを外部へ送信しません。',
+          helpPrivacyBody: '受付番号と履歴はこのブラウザに保存します。外部への送信やアクセス解析はありません。',
           helpNotesTitle: '対応・制約',
-          helpNoteDisplay: 'DisplayはOperatorと同じブラウザ内の別ウィンドウで同期します。受付データを別端末やサーバーへ送信しません。',
-          helpNoteFeatures: 'Fullscreen / Wake Lockは対応ブラウザでのみ利用できます。非対応でも受付・呼び出しは利用できます。',
-          helpNotePrinting: '番号札作成は現在のSessionと独立して利用でき、A4 / Letterに対応します。印刷結果はブラウザやプリンター設定で変わる場合があります。',
+          helpNoteDisplay: '受付を操作するタブは1つだけにしてください。同じ受付を複数のタブで操作すると、発券や対応の記録を上書きすることがあります。待合用には同じ端末で待合画面を開きます。別の端末とは同期しません。',
+          helpNoteFeatures: '待合画面の全画面表示・画面点灯の維持には対応ブラウザが必要です。非対応でも番号は呼び出せます。',
+          helpNotePrinting: '番号札は受付を開始する前でも作れます。用紙はA4とLetterに対応します。印刷結果はブラウザやプリンター設定で変わる場合があります。',
           helpBrowserSupport: 'Chrome / Edgeを主対象とし、Safari / Firefoxは可能な範囲で対応します。',
-          helpStorageRisk: '進行中Sessionはこの端末のブラウザ保存領域に保存します。サイトデータの削除や保存制限がある環境では復旧できない場合があります。',
+          helpStorageRisk: 'ページを開き直すと保存済みの受付を再開できます。サイトデータを削除した場合や保存が制限されている場合は復元できないことがあります。',
 
-          helpOffline: '受付データ処理とDisplay同期にはサーバー通信を使いません。配布用の単一HTMLはオフラインでも利用できます。',
+          helpOffline: 'ダウンロードしたHTMLはオフラインでも使えます。',
           footer: '呼び出しはブラウザー内で完結',
           confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル',
           resetTitle: '受付をリセットしますか？', resetBody: '現在の受付番号と状態を破棄して、開始画面へ戻ります。', resetConfirm: 'リセット',
@@ -2630,7 +2704,7 @@
           invalidManual: '0〜999999の整数を入力してください。',
           duplicateNumber: '番号 {number} はこのSessionですでに使われています。',
           noNumbersLeft: '発行できる番号が残っていません。',
-          sessionStarted: '{count}窓口で受付を開始しました。',
+          sessionStarted: '{count}窓口で受付を開始しました。', sessionStartedOne: '1窓口で受付を開始しました。',
           ticketIssued: '番号 {number} を発行しました。',
           ticketAdded: '番号 {number} を待ち列へ追加しました。',
           ticketCalled: '{counter} で番号 {number} を呼び出しました。',
@@ -2733,12 +2807,12 @@
           helpLanguage: 'Changing the interface language keeps queue and call state, History filters, CSV scope, and the filename unchanged.',
           helpTitle: 'How to use & notes', close: 'Close',
           localBadge: 'Fully local processing',
-          introTitle: 'A simple queue for temporary reception',
+          setupOptions: 'Counter names, chime and waiting-room screen', helpRecords: 'History and display', buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at',
           lead: 'Issue numbers and process one shared queue across one to four counters, including manual entry and absent handling.',
-          setupTitle: 'Start reception',
-          setupBody: 'Choose the starting number and configure one to four counters.',
+          setupTitle: 'Set up reception',
+          setupBody: 'Choose the first number and how many counters will call tickets.',
           startNumberLabel: 'Starting number',
-          startNumberHelp: 'Example: 001. Enter an integer from 0 to 999999.',
+          startNumberHelp: '0–999999',
           counterSettings: 'Counter settings',
           counterCountLabel: 'Number of counters',
           counterCountHelp: 'Operate up to four counters from the same screen.',
@@ -2792,7 +2866,7 @@
           recoveryWaiting: 'Waiting',
           recoveryCounters: 'Counters',
           resumeSession: 'Resume reception',
-          startNewSession: 'Start new',
+          startNewSession: 'Start new', discardReception: 'Discard saved reception',
           resumeSuccess: 'Saved reception resumed.',
           discardSavedTitle: 'Discard the saved reception?',
           discardSavedBody: 'Discard the in-progress reception saved on this device and return to the setup screen.',
@@ -2811,14 +2885,14 @@
           settingsSaveFailed: 'Settings could not be saved on this device. Check browser storage settings or available space.',
           loadFailed: 'The saved reception could not be loaded. You can start a new reception, but autosave may be unavailable.',
           sessionRunning: 'Reception in progress', startedAt: 'Started', resetSession: 'Reset reception',
-          counterSummary: '{count} counters',
-          waitingCount: 'Waiting', activeCounterCount: 'In service', completedCount: 'Completed', issuedCount: 'Registered',
-          nextTicket: 'Next ticket number', issueTitle: 'Issue a number', issueTicket: 'Issue number', justIssued: 'Just added',
+          counterSummary: '{count} counters', counterSummaryOne: '1 counter', receptionManagement: 'Manage reception',
+          waitingCount: 'Waiting', activeCounterCount: 'In service', completedCount: 'Completed', issuedCount: 'Issued',
+          nextTicket: 'Next ticket number', issueTitle: 'Issue tickets', issueTicket: 'Issue number', issueTicketNumber: 'Issue {number}', justIssued: 'Last ticket issued',
           manualAddSummary: 'Add a number manually', manualNumberLabel: 'Number to add', manualAddButton: 'Add to queue',
           countersTitle: 'Counters', countersBody: 'Each counter calls the first available ticket from the shared queue.',
           counterAvailable: 'Available', counterBusyStatus: 'In service',
           currentNumber: 'Now calling',
-          callNext: 'Call next', recall: 'Call again', complete: 'Complete', markAbsent: 'Absent', deleteTicket: 'Delete',
+          callNext: 'Call next', callNumber: 'Call {number}', counterEmpty: 'No tickets waiting', recall: 'Call again', complete: 'Mark complete', markAbsent: 'Mark absent', deleteTicket: 'Delete',
           waitingTitle: 'Waiting', waitingBody: 'Tickets are called from the top of this list.',
           waitingEmptyTitle: 'No one is waiting.', waitingEmptyBody: 'Issue a number or add one manually to show it here.',
           absentTitle: 'Absent', absentBody: 'Returned visitors can be moved to the end of the waiting queue.',
@@ -2826,23 +2900,23 @@
           returnToWaiting: 'Return to queue', acceptedAt: 'Issued', calls: 'Calls',
           mobileNavLabel: 'Reception screen navigation', mobileOperate: 'Operate', mobileQueue: 'Queue', mobileHistory: 'History',
           helpBasicsTitle: 'Basics',
-          helpStep1: 'Set the starting number, counter count, optional counter names, and Display settings, then start reception.',
-          helpStep2: 'Use Issue number or manual entry to add a ticket to the waiting queue.',
-          helpStep3: 'Use Open display to launch the waiting-room Display in a separate window that can be moved to an external monitor.',
-          helpStep4: 'Use Call next at any available counter and the number and Counter will update on the Display in real time.',
+          helpStep1: 'Choose the starting number and number of counters, then start reception. Expand the options below to name counters, change the chime, or set up the waiting-room screen.',
+          helpStep2: 'Press the numbered issue button and give the visitor the ticket number shown. To add a particular number, use manual entry.',
+          helpStep3: 'For a public number board, open the waiting-room screen and move its window to a second monitor.',
+          helpStep4: 'Call the next ticket at a free counter. The number and counter name appear on the waiting-room screen. Mark the ticket complete after serving the person.',
           helpStep5: 'Use the printer icon in the header to create number tickets, review the print preview, and print from the browser.',
           helpCsvExport: 'In History, choose All tickets or Current filter, check the count and filename, then save CSV. Summary always exports all tickets. History and Summary share the filename, including after the same reception ends. Reloading or starting a new reception restores the default.',
           helpMobileNavigation: 'On smartphones, use the bottom Operate / Queue / History navigation to switch views.',
           helpPrivacyTitle: 'Privacy',
-          helpPrivacyBody: 'Ticket numbers, Counter settings, Display settings, and queue state are processed inside the same browser. The app uses no external API, analytics, or telemetry and does not send Session data outside.',
+          helpPrivacyBody: 'Ticket numbers and history stay in this browser. No data is sent to a server and there is no tracking.',
           helpNotesTitle: 'Support & limitations',
-          helpNoteDisplay: 'The Display syncs with a separate window in the same browser. Reception data is not sent to another device or server.',
+          helpNoteDisplay: 'Use just one operator tab. If you operate the same reception in two tabs, one can overwrite tickets and calls from the other. Use the waiting-room window on the same device for visitors; separate devices are not synced.',
           helpNoteFeatures: 'Fullscreen and Wake Lock are available only in supported browsers. Reception and calling still work without them.',
           helpNotePrinting: 'Ticket creation works independently of the current Session and supports A4 / Letter. Printed output can vary by browser and printer settings.',
           helpBrowserSupport: 'Chrome and Edge are the primary targets; Safari and Firefox are supported where practical.',
           helpStorageRisk: 'The active Session is stored in this browser on this device. Clearing site data or restricted storage can prevent recovery.',
 
-          helpOffline: 'Reception data processing and Display synchronization do not use server communication. The distributable single HTML also works offline.',
+          helpOffline: 'The downloaded HTML file works offline.',
           footer: 'Number calling stays in the browser',
           confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel',
           resetTitle: 'Reset reception?', resetBody: 'Discard the current ticket numbers and state, then return to the start screen.', resetConfirm: 'Reset',
@@ -2853,7 +2927,7 @@
           invalidManual: 'Enter an integer from 0 to 999999.',
           duplicateNumber: 'Number {number} has already been used in this session.',
           noNumbersLeft: 'No ticket numbers remain available.',
-          sessionStarted: 'Reception started with {count} counters.',
+          sessionStarted: 'Reception started with {count} counters.', sessionStartedOne: 'Reception started with 1 counter.',
           ticketIssued: 'Issued number {number}.',
           ticketAdded: 'Added number {number} to the queue.',
           ticketCalled: '{counter} called number {number}.',
@@ -3031,19 +3105,28 @@
         return persistenceDbPromise;
       }
       async function readPersistedSessionRecord() {
+        let primary = null;
         try {
           const db = await openPersistenceDb();
-          const value = await new Promise((resolve, reject) => {
+          primary = await new Promise((resolve, reject) => {
             const tx = db.transaction(persistenceStoreName, 'readonly');
             const request = tx.objectStore(persistenceStoreName).get(persistenceRecordKey);
             request.onsuccess = () => resolve(request.result || null);
             request.onerror = () => reject(request.error || new Error('IndexedDB read failed'));
           });
-          if (value) return value;
         } catch { }
-        const fallback = readStorage(fallbackSessionStorageKey);
-        if (!fallback) return null;
-        try { return JSON.parse(fallback); } catch { return null; }
+        let backup = null;
+        try { backup = JSON.parse(readStorage(fallbackSessionStorageKey)); } catch { }
+        if (!primary || !backup) return primary || backup;
+
+        // An unsuccessful IndexedDB write can leave an older primary alongside a newer fallback.
+        // Prefer a usable snapshot; if both are usable, use the newest save. The fallback wins
+        // a timestamp tie because a successful primary write normally clears that copy.
+        const usable = record => record.schemaVersion === 1 && normalizeRecoveredSession(record.session);
+        if (!usable(backup)) return primary;
+        if (!usable(primary)) return backup;
+        const savedAt = record => Number.isFinite(record.savedAt) ? record.savedAt : -Infinity;
+        return savedAt(backup) >= savedAt(primary) ? backup : primary;
       }
       async function writePersistedSessionRecord(record) {
         let indexedDbSaved = false;
@@ -3671,7 +3754,8 @@
         saveSetupSettings();
         setupDisplayChannel();
         render();
-        announce(translate('sessionStarted', { count: counters.length }), { tone: 'success' });
+        announce(translate(counters.length === 1 ? 'sessionStartedOne' : 'sessionStarted', { count: counters.length }), { tone: 'success' });
+        $('#operatorView .session-management').open = false;
         $('#issueButton').focus();
       }
       function issueTicket() {
@@ -4341,6 +4425,9 @@
       }
       function renderCounters(waiting) {
         const grid = $('#countersGrid');
+        // Rebuilding cards must not throw keyboard users back to the document.
+        const previous = document.activeElement?.dataset;
+        let restoreFocus = null;
         grid.dataset.count = String(session.counters.length);
         grid.replaceChildren();
         session.counters.forEach(counter => {
@@ -4354,35 +4441,48 @@
           const name = document.createElement('h3');
           name.className = 'counter-card-name';
           name.textContent = counter.name;
+          name.tabIndex = -1;
           const status = document.createElement('span');
           status.className = 'counter-card-status' + (ticket ? ' busy' : '');
           status.textContent = translate(ticket ? 'counterBusyStatus' : 'counterAvailable');
           head.append(name, status);
-
-          const number = document.createElement('div');
-          number.className = 'counter-current-number' + (ticket ? '' : ' muted');
-          number.textContent = ticket ? ticket.displayNumber : '—';
-          number.setAttribute('aria-label', translate('currentNumber') + ': ' + (ticket ? ticket.displayNumber : '—'));
+          card.append(head);
 
           const actions = document.createElement('div');
           actions.className = 'counter-card-actions';
-          const callButton = createActionButton('call', counter, translate('callNext'), iconCall(), 'primary call-next');
-          callButton.disabled = Boolean(sessionTransition || ticket) || waiting.length === 0;
-          actions.append(callButton);
+          const refocus = previous?.counterAction && previous.counterId === counter.id;
+          if (refocus) restoreFocus = name;
+          function add(action, label, icon, style, disabled = false) {
+            const button = createActionButton(action, counter, label, icon, style);
+            button.disabled = Boolean(sessionTransition || disabled);
+            actions.append(button);
+            if (refocus && previous.counterAction === action && !button.disabled) restoreFocus = button;
+          }
 
-          const recallButton = createActionButton('recall', counter, translate('recall'), iconRecall(), '');
-          recallButton.disabled = Boolean(sessionTransition) || !ticket;
-          const completeButton = createActionButton('complete', counter, translate('complete'), iconComplete(), '');
-          completeButton.disabled = Boolean(sessionTransition) || !ticket;
-          const absentButton = createActionButton('absent', counter, translate('markAbsent'), iconAbsent(), 'warning');
-          absentButton.disabled = Boolean(sessionTransition) || !ticket;
-          const deleteButton = createActionButton('delete', counter, translate('deleteTicket'), iconDelete(), 'danger');
-          deleteButton.disabled = Boolean(sessionTransition) || !ticket;
-          actions.append(recallButton, completeButton, absentButton, deleteButton);
-
-          card.append(head, number, actions);
+          if (ticket) {
+            const number = document.createElement('div');
+            number.className = 'counter-current-number';
+            number.textContent = ticket.displayNumber;
+            number.setAttribute('aria-label', translate('currentNumber') + ': ' + ticket.displayNumber);
+            card.append(number);
+            add('complete', translate('complete'), iconComplete(), 'primary complete-action');
+            add('recall', translate('recall'), iconRecall(), '');
+            add('absent', translate('markAbsent'), iconAbsent(), '');
+            add('delete', translate('deleteTicket'), iconDelete(), 'danger remove-active');
+          } else {
+            const first = waiting[0];
+            if (!first) {
+              const empty = document.createElement('p');
+              empty.className = 'counter-empty';
+              empty.textContent = translate('counterEmpty');
+              card.append(empty);
+            }
+            add('call', first ? translate('callNumber', { number: first.displayNumber }) : translate('callNext'), iconCall(), 'primary call-next', !first);
+          }
+          card.append(actions);
           grid.append(card);
         });
+        restoreFocus?.focus({ preventScroll: true });
       }
       function createTicketRow(ticket, index, absent) {
         const item = document.createElement('li');
@@ -4820,12 +4920,15 @@
         const lastIssued = lastIssuedId ? session.tickets.find(ticket => ticket.id === lastIssuedId) : null;
 
         $('#sessionStartedAt').textContent = formatTime(session.startedAt);
-        $('#sessionCounterSummary').textContent = translate('counterSummary', { count: session.counters.length });
+        $('#sessionCounterSummary').textContent = translate(session.counters.length === 1 ? 'counterSummaryOne' : 'counterSummary', { count: session.counters.length });
         $('#waitingCount').textContent = new Intl.NumberFormat(language).format(waiting.length);
         $('#currentMetric').textContent = new Intl.NumberFormat(language).format(activeCount);
         $('#completedCount').textContent = new Intl.NumberFormat(language).format(completed.length);
         $('#issuedCount').textContent = new Intl.NumberFormat(language).format(session.usedNumbers.length);
-        $('#nextNumber').textContent = session.nextNumber === null ? '—' : formatTicketNumber(session.nextNumber);
+        const next = session.nextNumber === null ? null : formatTicketNumber(session.nextNumber);
+        $('#nextIssuePanel').hidden = Boolean(lastIssued);
+        $('#nextNumber').textContent = next ?? '—';
+        $('#issueButtonText').textContent = next === null ? translate('issueTicket') : translate('issueTicketNumber', { number: next });
         $('#issueButton').disabled = transitioning || session.nextNumber === null;
         $('#numberExhaustedNote').hidden = session.nextNumber !== null;
         $('#toggleSoundButton').disabled = transitioning || !audioContextConstructor();
@@ -4850,7 +4953,6 @@
         languageButton.title = languageTarget;
         document.title = displayMode ? defaultDisplayTitle() + ' | ' + (language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name) : (language === 'ja' ? APP_CONFIG.nameJa + ' | Queue Board' : APP_CONFIG.name);
         $('#brandName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#footerName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         if (!session && !displayMode) {
           renderCounterSetupFields();
           if (!displayTitleCustom) $('#displayTitleInput').value = defaultDisplayTitle();
@@ -4988,7 +5090,10 @@
       }, 1200);
       $('#resetButton').addEventListener('click', resetSession);
 
-      $('#versionBadge').textContent = 'v' + APP_CONFIG.version;
+      $('#footerVersion').textContent = 'v' + APP_CONFIG.version;
+      $('#buildVersion').textContent = 'v' + APP_CONFIG.version;
+      // Keep the manifest timestamp with this build, not the time the app opens.
+      $('#builtAt').textContent = BUILD_MANIFEST.generatedAtUtc.slice(0, 19).replace('T', ' ') + ' UTC';
       setupDisplayChannel();
       renderCounterSetupFields();
       applyLanguage();

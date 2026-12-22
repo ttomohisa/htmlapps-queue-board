@@ -376,3 +376,33 @@ test('failed IndexedDB deletion preserves fallback recovery for reset and discar
     assert.equal(recovered.session.tickets[0].number, 1);
   }
 });
+
+test('recovery compares primary and fallback saves instead of dropping the newer tickets', async () => {
+  const c = fixture();
+  c.issueTicket();
+  const one = { key: 'active', schemaVersion: 1, savedAt: 1000, session: structuredClone(c.session) };
+  c.issueTicket();
+  const two = { key: 'active', schemaVersion: 1, savedAt: 1001, session: structuredClone(c.session) };
+  let primary = one, fallback = JSON.stringify(two);
+  Object.assign(c, { fallbackSessionStorageKey: 'active', persistenceStoreName: 'sessions',
+    readStorage: () => fallback,
+    openPersistenceDb: async () => ({
+      transaction: () => ({objectStore: () => ({get() {
+        const request = {result: primary};
+        queueMicrotask(() => request.onsuccess());
+        return request;
+      }})})
+    }) });
+  vm.runInContext(span('      async function readPersistedSessionRecord(', '      async function writePersistedSessionRecord('), c);
+  const restored = async () => Array.from((await c.readPersistedSessionRecord()).session.tickets, t => t.number);
+  assert.deepEqual(await restored(), [1, 2], 'IndexedDB failed on the second save; use its successful fallback');
+  primary = {...one, savedAt: two.savedAt};
+  assert.deepEqual(await restored(), [1, 2], 'same millisecond: the surviving fallback may be the later write');
+  primary = two; fallback = JSON.stringify(one);
+  assert.deepEqual(await restored(), [1, 2], 'a leftover older fallback must not replace a newer primary');
+  fallback = '{'; assert.deepEqual(await restored(), [1, 2], 'corrupt fallback JSON');
+  fallback = JSON.stringify({...one, savedAt: 9999, session: {id: 'bad'}});
+  assert.deepEqual(await restored(), [1, 2], 'invalid newer fallback must not shadow the primary');
+  primary = {...one, savedAt: 9999, session: {id: 'bad'}}; fallback = JSON.stringify(two);
+  assert.deepEqual(await restored(), [1, 2], 'invalid primary must not shadow a usable fallback');
+});
