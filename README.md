@@ -17,9 +17,25 @@ Give each visitor a number, then call the next person to an available counter. O
 4. For an audience screen, open the waiting-room display and move that window to an external monitor. It shows the number and counter, without the operator controls. Use **one operator tab**. Two operator tabs can overwrite each other’s changes. For visitors, use the display button in that tab rather than opening another operator. The display window must use the **same browser profile on the same device**.
 5. Open **Manage reception** and end reception when the queue is finished. This saves a summary. Reset is different: it discards the active reception. Cancel either confirmation to keep working.
 
-The chime is optional. Fullscreen and keeping the display awake depend on browser support. Numbers range from 0 to 999999; the automatic sequence stops at the limit rather than wrapping around. Unused numbers can still be added manually.
+The chime is optional. Fullscreen and keeping the display awake depend on browser support. Numbers range from 0 to 999999; the automatic sequence stops at the limit rather than wrapping around. While issuance is open, unused numbers can still be added manually.
 
 [See the waiting-room screen with a number and its counter](assets/display-en.png).
+
+### Enter paper tickets you have already handed out
+
+Handed out 101 through 120 at the door? Open **Add a range of paper tickets**, enter 101 and 120, then **Review range**. Check that it shows **20** tickets before choosing **Add to queue**. Cancel to leave the queue unchanged. They are added to the back of the line in number order; the last ticket issued at the desk does not change.
+
+The range includes both ends. Use 1–6 digits per number, from 0 to 999999, and at most 1000 tickets per batch. If any number is already in this reception, **nothing is added** (001 and 1 are the same number). Enter only ranges you actually handed out; automatic issuance skips numbers already used. Use **Undo** immediately if you added the wrong batch. It restores the previous queue and next number only if the batch is still untouched and no later issuance has intervened; it never partly rolls it back.
+
+### Stop issuing without ending the day
+
+When the last ticket has been handed out, choose **Manage reception → Close ticket issuance**. This blocks new numbers, including manual and paper-ticket entries, but does not clear the line. Keep calling, returning absent visitors and completing tickets as usual. The waiting-room display asks people who already have tickets to stay. **Reopen ticket issuance** continues from the same next number. **End reception** is for when you have finished serving people.
+
+### Announce the ticket number and counter
+
+If visitors cannot see the board, enable **Announce number and counter** in the optional settings before opening or under **Manage reception** once you have started. On a call or recall, it reads the ticket and the counter using a voice the browser identifies as installed locally for the current language (English or Japanese). The chime and voice are separate switches: enable both for both sounds, or turn the chime off for voice alone. Try a sample during setup. Only the operator device speaks; the waiting-room window does not speak a second time.
+
+This option is off by default. Enable it again after reloading or resuming a reception. The app does not request microphone access, download voices or fall back to a remote voice. If there is no suitable voice or speech cannot play, use the display and the normal call chime (if enabled).
 
 ### At a small counter
 
@@ -60,7 +76,7 @@ pwsh -NoLogo -NoProfile -File .\scripts\check-repository.ps1
 
 ### What happens on merge
 
-A version change in `app.config.json` on a push to `main` triggers publication after the build succeeds. The workflow tags that commit (for example, `v1.0.4`) and publishes a readable HTML, a self-extracting HTML, a ZIP and `SHA256SUMS.txt`. An existing tag pointing to a different commit is not overwritten. A PR or a manual test run does not publish a release. GitHub Pages deployment is a separate job; the app on browser-kitty.com is distributed separately.
+A version change in `app.config.json` on a push to `main` triggers publication after the build succeeds. The workflow tags that commit (for example, `v1.1.0`) and publishes a readable HTML, a self-extracting HTML, a ZIP and `SHA256SUMS.txt`. An existing tag pointing to a different commit is not overwritten. A PR or a manual test run does not publish a release. GitHub Pages deployment is a separate job; the app on browser-kitty.com is distributed separately.
 
 [Offline test checklist](VERIFY_OFFLINE.md) · [Product specification](APP_SPEC.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 

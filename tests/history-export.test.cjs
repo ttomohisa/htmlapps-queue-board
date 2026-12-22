@@ -66,7 +66,7 @@ function fixture(language = 'en') {
     formatTime: () => '09:00', announce: (msg, opts) => notices.push({ msg, ...opts }),
     localStorage: { setItem: forbidden }, storageKey: 'queue-board:language', writeStorage() {},
     schedulePersistSession: forbidden, syncDisplayState: forbidden,
-    postDisplayMessage: forbidden, sendDisplayEnded() {}, setSaveState() {}, initializeSoundSupport() {},
+    postDisplayMessage: forbidden, numberAnnouncer: { stop() {} }, numberVoiceFailed: false, setNumberVoice() {}, sendDisplayEnded() {}, setSaveState() {}, initializeSoundSupport() {},
     renderCounterSetupFields() {}, loadSetupSettings() {}, renderRecoveryCandidate() {},
     normalizeRecoveredSession: value => structuredClone(value), finalizeSessionPersistence: async () => true,
     runSessionTransition: async options => { await options.persist(options.target); options.commit(); c.render(); }

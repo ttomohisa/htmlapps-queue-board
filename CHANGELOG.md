@@ -1,7 +1,10 @@
 # Changelog
 
-## 1.0.4
+## 1.1.0
 
+- Close new ticket issuance without ending the reception. Existing visitors can still be called and served; the waiting-room display explains the cutoff. Reopening continues the same sequence.
+- Register an inclusive range of up to 1000 preprinted tickets in one confirmation. Reject the entire batch if a number is invalid or already used, and keep the last individually issued ticket distinct from the batch.
+- Optionally announce the number and counter from the operator device on call and recall. Use only a local voice matching the interface language; never substitute a remote or unspecified voice.
 - Bring reception setup, the operator screen, bilingual header, Help and desktop footer in line with the other Browser Kitty tools. Keep ticket controls and navigation available on phones.
 - Show the ticket just issued above the next issue action. At a free counter show which number will be called; while serving, emphasize completing the ticket. Move end and reset under Manage reception.
 - Recover newer queue changes saved to localStorage after an IndexedDB write failure instead of silently loading a stale IndexedDB copy. Existing saved sessions remain compatible.

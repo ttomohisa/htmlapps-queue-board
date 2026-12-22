@@ -14,7 +14,7 @@ mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 SHA = "a" * 40
 OTHER = "d" * 40
-TAG = "v1.0.4"
+TAG = "v1.1.0"
 
 
 class Release(unittest.TestCase):
@@ -30,8 +30,8 @@ class Release(unittest.TestCase):
         for name in mod.DOCS:
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             (self.root / name).write_text(name)
-        (self.root / "app.config.json").write_text(json.dumps({"version": "1.0.4"}))
-        (self.dist / "dependency-manifest.json").write_text(json.dumps({"app":{"slug":"queue-board","version":"1.0.4"}}))
+        (self.root / "app.config.json").write_text(json.dumps({"version": "1.1.0"}))
+        (self.dist / "dependency-manifest.json").write_text(json.dumps({"app":{"slug":"queue-board","version":"1.1.0"}}))
         index = b"normal HTML"; packed = b"wrapper HTML"
         (self.dist / "index.html").write_bytes(index)
         (self.dist / "index.self-extract.html").write_bytes(packed)
@@ -43,9 +43,9 @@ class Release(unittest.TestCase):
         return mod.package(self.root, self.dist, self.root / "out", TAG)
 
     def test_version_gate(self):
-        for event, ref in [("pull_request", "refs/heads/main"),("workflow_dispatch","refs/heads/main"),("push","refs/tags/v1.0.4"),("push","refs/heads/topic")]:
+        for event, ref in [("pull_request", "refs/heads/main"),("workflow_dispatch","refs/heads/main"),("push","refs/tags/v1.1.0"),("push","refs/heads/topic")]:
             self.assertFalse(mod.plan(self.root, event, ref, OTHER, SHA))
-        with patch.object(mod, "git", side_effect=[SHA,'{"version":"1.0.4"}']):
+        with patch.object(mod, "git", side_effect=[SHA,'{"version":"1.1.0"}']):
             self.assertFalse(mod.plan(self.root,"push","refs/heads/main", OTHER,SHA))
         with patch.object(mod, "git", side_effect=[SHA,'{"version":"1.0.3"}']):
             self.assertEqual(mod.plan(self.root,"push","refs/heads/main", OTHER,SHA), TAG)
@@ -53,7 +53,7 @@ class Release(unittest.TestCase):
             mod.plan(self.root,"push","refs/heads/main", OTHER,SHA)
 
     def test_invalid_version_and_downgrade_are_rejected(self):
-        with patch.object(mod, "git", side_effect=[SHA,'{"version":"1.0.5"}']), self.assertRaises(ValueError):
+        with patch.object(mod, "git", side_effect=[SHA,'{"version":"1.1.1"}']), self.assertRaises(ValueError):
             mod.plan(self.root,"push","refs/heads/main",OTHER,SHA)
         (self.root / "app.config.json").write_text('{"version":"wrong"}')
         with patch.object(mod, "git", return_value=SHA), self.assertRaises(ValueError):
