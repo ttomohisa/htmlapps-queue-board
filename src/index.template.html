@@ -1885,6 +1885,7 @@
 
     /* Reception setup: essential decisions first, optional equipment settings below. */
     .queue-intro { justify-content: flex-end; }
+    .queue-main:has(> #setupView[hidden]) > .queue-intro { display: none; }
     .header-actions { gap: 2px; }
     .header-actions button, .dialog-close { min-width: 44px; min-height: 44px; }
     .brand-name { white-space: normal; }

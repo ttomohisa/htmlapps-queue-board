@@ -39,11 +39,19 @@ async function flow(browser, url, locale, width) {
   try {
     const p = await context.newPage(); p.setDefaultTimeout(7000);
     const q = s => p.locator(s);
+    const badge = () => q('.queue-intro .local-badge').isVisible();
     const count = async (selector, expected) => assert.equal((await q(selector).textContent()).trim(), String(expected), selector);
     const first = a => q('[data-counter-id="counter-1"][data-counter-action="'+a+'"]');
     await p.goto(url); await q('#setupView').waitFor();
     if (await p.locator('html').getAttribute('lang') !== locale) await q('#languageButton').click();
+    assert.equal(await badge(),width>600,'privacy badge on desktop setup only');
+    await q('#printTicketsButton').click(); await q('#printView').waitFor();
+    assert.equal(await badge(),false,'print editor');
+    await q('#closePrintViewButton').click(); await q('#setupView').waitFor();
+    assert.equal(await badge(),width>600,'back to setup');
     await q('#setupForm button[type=submit]').click();
+    await q('#operatorView').waitFor();
+    assert.equal(await badge(),false,'no privacy banner during reception');
     await q('#issueButton').click(); await count('#lastIssuedNumber','001');
     const a=q('#batchStart'), b=q('#batchEnd'), batch=q('#batchReview');
     await reveal(a); await a.fill('005'); await b.fill('007');
@@ -53,6 +61,7 @@ async function flow(browser, url, locale, width) {
     await a.fill('006'); await b.fill('008'); await batch.click(); await q('#batchError').waitFor(); await count('#issuedCount',4);
     const popup=p.waitForEvent('popup'); await q('#openDisplayButton').click();
     const display=await popup; await display.locator('#displayView').waitFor();
+    assert.equal(await display.locator('.local-badge').isVisible(),false,'no banner in waiting room');
     await p.bringToFront();
     const toggle=q('#toggleIssuanceButton'); await reveal(toggle); await toggle.click();
     assert.equal(await q('#issueButton').isDisabled(),true);
@@ -72,11 +81,21 @@ async function flow(browser, url, locale, width) {
     await first('recall').click();
     assert.equal(await p.evaluate(()=>window.voiceCalls.length),before,'never use the default remote voice');
     await p.waitForFunction(()=>document.querySelector('#saveStatus').dataset.state==='saved');
-    await display.close(); await p.reload(); await q('#resumeSessionButton').click();
+    await display.close(); await p.reload(); await q('#recoveryView').waitFor();
+    assert.equal(await badge(),false,'saved reception recovery');
+    await q('#resumeSessionButton').click();
     assert.equal(await q('#issueButton').isDisabled(),true,'the issuance gate survives recovery');
     await count('#issuedCount',4); await count('#waitingCount',3);
     await reveal(toggle); await toggle.click(); await q('#issueButton').click();
     await count('#lastIssuedNumber','002'); await count('#issuedCount',5);
+    const history = width<=600 ? q('[data-mobile-tab="history"]') : q('#openHistoryButton');
+    await history.click(); await q('#historyView').waitFor();
+    assert.equal(await badge(),false,'history');
+    if(width<=600) await q('[data-mobile-tab="operate"]').click(); else await q('#historyBackButton').click();
+    const end=q('#endSessionButton'); await reveal(end); await end.click(); await q('#appConfirmOk').click();
+    await q('#summaryView').waitFor(); assert.equal(await badge(),false,'end of reception');
+    await q('#newSessionButton').click(); await q('#setupView').waitFor();
+    assert.equal(await badge(),width>600,'new setup');
     assert.deepEqual(errors,[]); assert.deepEqual(foreign,[]);
     console.log('PASS integrated reception: '+locale+' '+width+'px; checked batch, gate, recovery, display and local speech');
   } finally { await context.close(); }
@@ -89,7 +108,7 @@ async function main() {
   try {
     browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{});
     const url='http://127.0.0.1:'+server.address().port;
-    await flow(browser,url,'ja',320); await flow(browser,url,'en',1280);
+    for (const locale of ['ja','en']) for (const width of [320,1280]) await flow(browser,url,locale,width);
   } finally { if(browser) await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

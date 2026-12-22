@@ -61,7 +61,7 @@ For offline use, download the readable HTML from the [latest release](https://gi
 
 In WebKit-based browsers, the operator screen may issue tickets from a downloaded file while the separate waiting-room display receives no calls. Before opening reception, test one call using the HTTPS version, the same file served from localhost on this device, or a supported Chromium browser such as Chrome or Edge. Local data is not transferred when you change browser or address.
 
-The app has no runtime library downloads, external fonts, analytics or external API. Numbers, settings and history stay in this browser. The display uses `postMessage` and `BroadcastChannel` locally; it cannot sync to a phone or TV running its own browser. The app’s Content Security Policy includes `connect-src 'none'`. Chrome and Edge are the primary targets; Firefox and Safari are supported where practical. There is no SMS, online check-in, reservation or cloud backup.
+The **Fully local processing** badge appears only on desktop setup. Opening reception does not change where the queue is processed. The app has no runtime library downloads, external fonts, analytics or external API. Numbers, settings and history stay in this browser. The display uses `postMessage` and `BroadcastChannel` locally; it cannot sync to a phone or TV running its own browser. The app’s Content Security Policy includes `connect-src 'none'`. Chrome and Edge are the primary targets; Firefox and Safari are supported where practical. There is no SMS, online check-in, reservation or cloud backup.
 
 ## Development
 

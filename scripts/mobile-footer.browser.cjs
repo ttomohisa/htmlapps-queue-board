@@ -37,13 +37,13 @@ async function main(){
  await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
  await page.locator('#helpButton').waitFor();
  if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#languageButton').click();
+ await page.locator('#setupView').waitFor();
  const badge=page.locator('[data-i18n="'+cfg.badge+'"]');
  assert.equal((await badge.textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
  const phone=width<=cfg.bp||(touch&&height<=520);
  assert.equal(await badge.isVisible(),!phone,label+': desktop privacy shield');
  assert.equal(await page.locator('body > footer').isVisible(),!phone,label+': footer');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
- await page.locator('#setupView').waitFor();
  const launch=await page.locator('#setupForm button[type="submit"]').boundingBox();
  if(height>=568) assert.ok(launch&&launch.y+launch.height<=height,label+': start without scrolling');
  assert.equal(await page.locator('.setup-options').getAttribute('open'),null,label+': optional setup folded');
