@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.1.0
 
 - Close new ticket issuance without ending the reception. Existing visitors can still be called and served; the waiting-room display explains the cutoff. Reopening continues the same sequence.

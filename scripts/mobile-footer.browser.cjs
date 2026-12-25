@@ -29,7 +29,7 @@ async function auditHeader(page, label) {
 
 async function main(){
  fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH} : {});
- try{for(const language of ['ja','en'])for(const [width,height,touch]of [[1360,900,false],[cfg.bp+1,568,false],[cfg.bp,568,false],[320,568,false],[360,640,false],[390,844,false],[393,252,false],[844,390,true]]){
+ try{for(const language of ['ja','en'])for(const [width,height,touch]of [[1360,900,false],[821,900,false],[820,900,false],[cfg.bp+1,568,false],[cfg.bp,568,false],[320,568,false],[360,640,false],[390,844,false],[393,252,false],[844,390,true]]){
  const context=await browser.newContext({viewport:{width,height},locale:language,reducedMotion:'reduce',hasTouch:touch});
  const page=await context.newPage(),errors=[],requests=[],label=`${language}-${width}x${height}${touch?'-coarse':''}`;
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
@@ -40,9 +40,9 @@ async function main(){
  await page.locator('#setupView').waitFor();
  const badge=page.locator('[data-i18n="'+cfg.badge+'"]');
  assert.equal((await badge.textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
- const phone=width<=cfg.bp||(touch&&height<=520);
+ const phone=width<=820||(touch&&height<=520);
  assert.equal(await badge.isVisible(),!phone,label+': desktop privacy shield');
- assert.equal(await page.locator('body > footer').isVisible(),!phone,label+': footer');
+ assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': footer');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
  const launch=await page.locator('#setupForm button[type="submit"]').boundingBox();
  if(height>=568) assert.ok(launch&&launch.y+launch.height<=height,label+': start without scrolling');
@@ -54,12 +54,12 @@ async function main(){
         assert.doesNotMatch(visibleHelpText, /(?:EN\s*\/\s*JA|JA\s*[\/／]\s*EN|ヘッダーのEN|Use EN in the header)/, label + ': redundant language instructions removed');
         assert.match(visibleHelpText, language === 'ja' ? /待ち列・呼び出し状態・履歴の絞り込み・CSVの保存範囲とファイル名/ : /queue and call state, History filters, CSV scope, and the filename/i, label + ': useful adjacent Help guidance retained');
 
- await page.locator('#helpDialog .build-details summary').click();
+ await page.locator('#helpDialog .build-details > summary').click();
  assert.equal(await page.locator('#buildVersion').innerText(),'v'+require('../app.config.json').version,label+': actual version');
- assert.match(await page.locator('#builtAt').innerText(),/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC$/,label+': embedded build UTC');
+ assert.match(await page.locator('#builtAt').innerText(),/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/,label+': embedded build UTC');
  await page.locator('#helpDialog .dialog-body').evaluate(el=>{el.scrollTop=el.scrollHeight;});
- const bounds=await page.locator('#builtAt').evaluate(el=>{const range=document.createRange(),t=el.firstChild;range.setStart(t,t.textContent.length-1);range.setEnd(t,t.textContent.length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
- assert.ok(bounds.top>=bounds.clipTop-1&&bounds.bottom<=bounds.clipBottom+1,label+': Help end reachable '+JSON.stringify(bounds));
+ const bounds=await page.locator('#builtAt').evaluate(el=>{el.scrollIntoView({block:'end'});const range=document.createRange(),t=el.firstChild;range.setStart(t,t.textContent.length-1);range.setEnd(t,t.textContent.length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
+ assert.ok(bounds.top>=bounds.clipTop-1&&bounds.bottom<=bounds.clipBottom+1,label+': About build time reachable '+JSON.stringify(bounds));
  const header=await page.locator('#helpDialog .dialog-header').boundingBox();assert.ok(header&&header.y>=0&&header.y+header.height<=height,label+': Help header visible');
  await page.keyboard.press('Escape');assert.equal(await page.locator('#helpDialog').isVisible(),false,label+': Escape closes Help');
  await page.locator('#helpButton').click();

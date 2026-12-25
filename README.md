@@ -81,3 +81,7 @@ A version change in `app.config.json` on a push to `main` triggers publication a
 [Offline test checklist](VERIFY_OFFLINE.md) · [Product specification](APP_SPEC.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 Copyright © 2026 ttomohisa. [MIT License](LICENSE).
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
